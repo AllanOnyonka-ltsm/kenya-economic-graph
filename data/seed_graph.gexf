@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-07-17">
+    <creator>NetworkX 3.2.1</creator>
+  </meta>
+  <graph defaultedgetype="directed" mode="static" name="">
+    <attributes mode="static" class="edge">
+      <attribute id="4" title="relationship_type" type="string" />
+      <attribute id="5" title="source_ref" type="string" />
+      <attribute id="6" title="date_confirmed" type="string" />
+    </attributes>
+    <attributes mode="static" class="node">
+      <attribute id="0" title="type" type="string" />
+      <attribute id="1" title="sector" type="string" />
+      <attribute id="2" title="ticker" type="string" />
+      <attribute id="3" title="description" type="string" />
+    </attributes>
+    <nodes>
+      <node id="Safaricom" label="Safaricom">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="telecom" />
+          <attvalue for="2" value="SCOM.NR" />
+          <attvalue for="3" value="Largest telecom operator in Kenya, M-Pesa mobile money" />
+        </attvalues>
+      </node>
+      <node id="KCB" label="KCB">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="KCB.NR" />
+          <attvalue for="3" value="KCB Group, one of Kenya's largest banks" />
+        </attvalues>
+      </node>
+      <node id="Equity_Bank" label="Equity_Bank">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="EQTY.NR" />
+          <attvalue for="3" value="Equity Bank Kenya, major commercial bank" />
+        </attvalues>
+      </node>
+      <node id="Absa_Kenya" label="Absa_Kenya">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="ABSA.NR" />
+          <attvalue for="3" value="Absa Bank Kenya (formerly Barclays Kenya)" />
+        </attvalues>
+      </node>
+      <node id="BAT_Kenya" label="BAT_Kenya">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="consumer_goods" />
+          <attvalue for="2" value="BAT.NR" />
+          <attvalue for="3" value="British American Tobacco Kenya" />
+        </attvalues>
+      </node>
+      <node id="EABL" label="EABL">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="consumer_goods" />
+          <attvalue for="2" value="EABL.NR" />
+          <attvalue for="3" value="East African Breweries Limited" />
+        </attvalues>
+      </node>
+      <node id="KenGen" label="KenGen">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="energy" />
+          <attvalue for="2" value="KEGN.NR" />
+          <attvalue for="3" value="Kenya Electricity Generating Company (~60% of grid power)" />
+        </attvalues>
+      </node>
+      <node id="Kenya_Power" label="Kenya_Power">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="energy" />
+          <attvalue for="2" value="KPLC.NR" />
+          <attvalue for="3" value="Kenya Power &amp; Lighting Company (electricity distributor)" />
+        </attvalues>
+      </node>
+      <node id="Cooperative_Bank" label="Cooperative_Bank">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="COOP.NR" />
+          <attvalue for="3" value="Co-operative Bank of Kenya" />
+        </attvalues>
+      </node>
+      <node id="NCBA" label="NCBA">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="NCBA.NR" />
+          <attvalue for="3" value="NCBA Bank Kenya (merged NIC-CBA)" />
+        </attvalues>
+      </node>
+      <node id="NCPB" label="NCPB">
+        <attvalues>
+          <attvalue for="0" value="government_agency" />
+          <attvalue for="1" value="agriculture" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="National Cereals and Produce Board — strategic grain reserve" />
+        </attvalues>
+      </node>
+      <node id="Yara_East_Africa" label="Yara_East_Africa">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="agriculture" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Yara East Africa — fertilizer supplier" />
+        </attvalues>
+      </node>
+      <node id="Farmers" label="Farmers">
+        <attvalues>
+          <attvalue for="0" value="cooperative" />
+          <attvalue for="1" value="agriculture" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Kenyan smallholder farmers (aggregated)" />
+        </attvalues>
+      </node>
+      <node id="Airtel_Kenya" label="Airtel_Kenya">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="telecom" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Airtel Networks Kenya — second-largest mobile operator" />
+        </attvalues>
+      </node>
+      <node id="Telkom_Kenya" label="Telkom_Kenya">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="telecom" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Telkom Kenya — fixed-line and mobile operator" />
+        </attvalues>
+      </node>
+      <node id="M-Pesa" label="M-Pesa">
+        <attvalues>
+          <attvalue for="0" value="product" />
+          <attvalue for="1" value="fintech" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Safaricom's mobile money platform" />
+        </attvalues>
+      </node>
+      <node id="British_American_Tobacco_LSE" label="British_American_Tobacco_LSE">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="consumer_goods" />
+          <attvalue for="2" value="BATS.L" />
+          <attvalue for="3" value="British American Tobacco plc (LSE), parent of BAT Kenya" />
+        </attvalues>
+      </node>
+      <node id="CBK" label="CBK">
+        <attvalues>
+          <attvalue for="0" value="regulator" />
+          <attvalue for="1" value="government" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Central Bank of Kenya — regulates all commercial banks" />
+        </attvalues>
+      </node>
+      <node id="Energy_Regulatory_Commission" label="Energy_Regulatory_Commission">
+        <attvalues>
+          <attvalue for="0" value="regulator" />
+          <attvalue for="1" value="government" />
+          <attvalue for="2" value="" />
+          <attvalue for="3" value="Energy Regulatory Commission (EPRA) — regulates energy sector" />
+        </attvalues>
+      </node>
+      <node id="Standard_Chartered_UK" label="Standard_Chartered_UK">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="banking" />
+          <attvalue for="2" value="STAN.L" />
+          <attvalue for="3" value="Standard Chartered plc (LSE), major investor in Absa Kenya legacy" />
+        </attvalues>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="Safaricom" target="Airtel_Kenya" id="0">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
+          <attvalue for="6" value="2015-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Safaricom" target="Telkom_Kenya" id="1">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
+          <attvalue for="6" value="2015-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Safaricom" target="M-Pesa" id="2">
+        <attvalues>
+          <attvalue for="4" value="parent/subsidiary" />
+          <attvalue for="5" value="Safaricom corporate structure — M-Pesa is Safaricom's mobile money product" />
+          <attvalue for="6" value="2007-03-01" />
+        </attvalues>
+      </edge>
+      <edge source="KCB" target="Safaricom" id="3">
+        <attvalues>
+          <attvalue for="4" value="partner" />
+          <attvalue for="5" value="KCB-M-Pesa strategic partnership press release, safaricom.co.ke (2014)" />
+          <attvalue for="6" value="2014-03-01" />
+        </attvalues>
+      </edge>
+      <edge source="KCB" target="NCBA" id="4">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="6" value="2019-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Equity_Bank" target="Cooperative_Bank" id="5">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="6" value="2010-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Absa_Kenya" target="KCB" id="6">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="6" value="2010-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="BAT_Kenya" target="EABL" id="7">
+        <attvalues>
+          <attvalue for="4" value="competitor" />
+          <attvalue for="5" value="Consumer spending competition — both compete for discretionary consumer spend in Kenya" />
+          <attvalue for="6" value="2015-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="EABL" target="Farmers" id="8">
+        <attvalues>
+          <attvalue for="4" value="supplier/customer" />
+          <attvalue for="5" value="EABL sustainability report — sources barley from Kenyan farmers via KBL/EAML" />
+          <attvalue for="6" value="2020-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="KenGen" target="Kenya_Power" id="9">
+        <attvalues>
+          <attvalue for="4" value="supplier/customer" />
+          <attvalue for="5" value="KenGen annual report FY2024 — KenGen supplies ~60% of Kenya's electricity to KPLC" />
+          <attvalue for="6" value="2024-06-30" />
+        </attvalues>
+      </edge>
+      <edge source="KenGen" target="KCB" id="10">
+        <attvalues>
+          <attvalue for="4" value="partner" />
+          <attvalue for="5" value="KCB-KenGen financing agreement — KCB leads syndicated loans for KenGen projects" />
+          <attvalue for="6" value="2022-06-01" />
+        </attvalues>
+      </edge>
+      <edge source="Kenya_Power" target="Energy_Regulatory_Commission" id="11">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
+          <attvalue for="6" value="2019-12-01" />
+        </attvalues>
+      </edge>
+      <edge source="NCPB" target="Farmers" id="12">
+        <attvalues>
+          <attvalue for="4" value="distributor" />
+          <attvalue for="5" value="NCPB mandate — strategic grain reserve and fertilizer subsidy distribution" />
+          <attvalue for="6" value="1985-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Yara_East_Africa" target="Farmers" id="13">
+        <attvalues>
+          <attvalue for="4" value="supplier/customer" />
+          <attvalue for="5" value="Yara East Africa corporate website — fertilizer supply to Kenyan farmers" />
+          <attvalue for="6" value="2015-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="14">
+        <attvalues>
+          <attvalue for="4" value="parent/subsidiary" />
+          <attvalue for="5" value="BAT plc annual report — BAT Kenya is a subsidiary of British American Tobacco plc" />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="KCB" id="15">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="6" value="1966-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="Equity_Bank" id="16">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="6" value="1966-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="Absa_Kenya" id="17">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="6" value="1966-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="Cooperative_Bank" id="18">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="6" value="1966-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="NCBA" id="19">
+        <attvalues>
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="6" value="1966-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Standard_Chartered_UK" target="Absa_Kenya" id="20">
+        <attvalues>
+          <attvalue for="4" value="investor/investee" />
+          <attvalue for="5" value="Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links." />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+    </edges>
+  </graph>
+</gexf>
