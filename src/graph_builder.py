@@ -149,6 +149,19 @@ def build_seed_graph() -> nx.DiGraph:
             "ticker": "STAN.L",
             "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy",
         },
+        # Additional LSE bridge nodes
+        "Diageo_LSE": {
+            "type": "company",
+            "sector": "consumer_goods",
+            "ticker": "DGE.L",
+            "description": "Diageo plc (LSE), parent company of EABL via 50.03% stake",
+        },
+        "Vodafone_LSE": {
+            "type": "company",
+            "sector": "telecom",
+            "ticker": "VOD.L",
+            "description": "Vodafone Group (LSE), founding partner of Safaricom M-Pesa",
+        },
     }
 
     # ── Define edges ─────────────────────────────────────────────────────
@@ -309,6 +322,22 @@ def build_seed_graph() -> nx.DiGraph:
             "competitor",
             "Consumer spending competition — both compete for discretionary consumer spend in Kenya",
             "2015-01-01",
+        ),
+        # Diageo → EABL parent/subsidiary
+        (
+            "Diageo_LSE",
+            "EABL",
+            "parent/subsidiary",
+            "Diageo plc annual report — Diageo holds 50.03% stake in EABL",
+            "2000-01-01",
+        ),
+        # Vodafone → Safaricom (historical founding partner)
+        (
+            "Vodafone_LSE",
+            "Safaricom",
+            "investor/investee",
+            "Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017",
+            "2000-01-01",
         ),
     ]
 

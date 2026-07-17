@@ -1,0 +1,13 @@
+[
+  {
+    "source": "Safaricom",
+    "target": "CBK",
+    "event_id": "RSS-0001",
+    "confidence": 0.55,
+    "relationship_type": "news_cooccurrence_general",
+    "description": "Safaricom, KPC receipts to push Kenya's forex reserves to 7-month high - CBK",
+    "url": "https://www.standardmedia.co.ke/business/article/2001552901/safaricom-kpc-receipts-to-push-kenya-s-forex-reserves-to-7-month-high-cbk",
+    "date": "Thu, 16 Jul 2026 00:00:00 +0300",
+    "status": "pending_review"
+  }
+]

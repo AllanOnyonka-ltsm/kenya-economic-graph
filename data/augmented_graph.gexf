@@ -181,52 +181,68 @@
           <attvalue for="3" value="Standard Chartered plc (LSE), major investor in Absa Kenya legacy" />
         </attvalues>
       </node>
+      <node id="Diageo_LSE" label="Diageo_LSE">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="consumer_goods" />
+          <attvalue for="2" value="DGE.L" />
+          <attvalue for="3" value="Diageo plc (LSE), parent company of EABL via 50.03% stake" />
+        </attvalues>
+      </node>
+      <node id="Vodafone_LSE" label="Vodafone_LSE">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="telecom" />
+          <attvalue for="2" value="VOD.L" />
+          <attvalue for="3" value="Vodafone Group (LSE), founding partner of Safaricom M-Pesa" />
+        </attvalues>
+      </node>
     </nodes>
     <edges>
       <edge source="Safaricom" target="Airtel_Kenya" id="0">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_competitor" />
+          <attvalue for="4" value="event_propagation_graph_competitor" />
           <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
           <attvalue for="6" value="2015-01-01" />
-          <attvalue for="7" value="EVT-2024-001" />
-          <attvalue for="8" value="direct_competitor" />
-          <attvalue for="9" value="0.75" />
-          <attvalue for="10" value="2024-09-15" />
-          <attvalue for="11" value="Directly connected to Safaricom via competitor" />
+          <attvalue for="7" value="RSS-0002" />
+          <attvalue for="8" value="graph_competitor" />
+          <attvalue for="9" value="0.7" />
+          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="11" value="Connected to Safaricom via competitor" />
         </attvalues>
       </edge>
       <edge source="Safaricom" target="Telkom_Kenya" id="1">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_competitor" />
+          <attvalue for="4" value="event_propagation_graph_competitor" />
           <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
           <attvalue for="6" value="2015-01-01" />
-          <attvalue for="7" value="EVT-2024-001" />
-          <attvalue for="8" value="direct_competitor" />
-          <attvalue for="9" value="0.75" />
-          <attvalue for="10" value="2024-09-15" />
-          <attvalue for="11" value="Directly connected to Safaricom via competitor" />
+          <attvalue for="7" value="RSS-0002" />
+          <attvalue for="8" value="graph_competitor" />
+          <attvalue for="9" value="0.7" />
+          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="11" value="Connected to Safaricom via competitor" />
         </attvalues>
       </edge>
       <edge source="Safaricom" target="M-Pesa" id="2">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_parent/subsidiary" />
+          <attvalue for="4" value="event_propagation_graph_parent/subsidiary" />
           <attvalue for="5" value="Safaricom corporate structure — M-Pesa is Safaricom's mobile money product" />
           <attvalue for="6" value="2007-03-01" />
-          <attvalue for="7" value="EVT-2024-001" />
-          <attvalue for="8" value="direct_parent/subsidiary" />
+          <attvalue for="7" value="RSS-0002" />
+          <attvalue for="8" value="graph_parent/subsidiary" />
           <attvalue for="9" value="0.85" />
-          <attvalue for="10" value="2024-09-15" />
-          <attvalue for="11" value="Directly connected to Safaricom via parent/subsidiary" />
+          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="11" value="Connected to Safaricom via parent/subsidiary" />
         </attvalues>
       </edge>
       <edge source="Safaricom" target="Safaricom" id="3">
         <attvalues>
-          <attvalue for="7" value="EVT-2024-001" />
+          <attvalue for="7" value="RSS-0002" />
           <attvalue for="8" value="direct" />
           <attvalue for="9" value="0.95" />
-          <attvalue for="10" value="2024-09-15" />
+          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
           <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by regulatory_fine event" />
+          <attvalue for="11" value="Directly affected by general event" />
         </attvalues>
       </edge>
       <edge source="KCB" target="Safaricom" id="4">
@@ -245,358 +261,127 @@
       </edge>
       <edge source="Equity_Bank" target="Cooperative_Bank" id="6">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_competitor" />
+          <attvalue for="4" value="competitor" />
           <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
           <attvalue for="6" value="2010-01-01" />
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="direct_competitor" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="11" value="Directly connected to Equity_Bank via competitor" />
         </attvalues>
       </edge>
-      <edge source="Equity_Bank" target="Equity_Bank" id="7">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="1.0" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by earnings_surprise event" />
-        </attvalues>
-      </edge>
-      <edge source="Equity_Bank" target="KCB" id="8">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (banking) as event impacting Equity_Bank" />
-        </attvalues>
-      </edge>
-      <edge source="Equity_Bank" target="Absa_Kenya" id="9">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (banking) as event impacting Equity_Bank" />
-        </attvalues>
-      </edge>
-      <edge source="Equity_Bank" target="NCBA" id="10">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (banking) as event impacting Equity_Bank" />
-        </attvalues>
-      </edge>
-      <edge source="Equity_Bank" target="Standard_Chartered_UK" id="11">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-004" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-11-01" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (banking) as event impacting Equity_Bank" />
-        </attvalues>
-      </edge>
-      <edge source="Absa_Kenya" target="KCB" id="12">
+      <edge source="Absa_Kenya" target="KCB" id="7">
         <attvalues>
           <attvalue for="4" value="competitor" />
           <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
           <attvalue for="6" value="2010-01-01" />
         </attvalues>
       </edge>
-      <edge source="BAT_Kenya" target="EABL" id="13">
+      <edge source="BAT_Kenya" target="EABL" id="8">
         <attvalues>
           <attvalue for="4" value="competitor" />
           <attvalue for="5" value="Consumer spending competition — both compete for discretionary consumer spend in Kenya" />
           <attvalue for="6" value="2015-01-01" />
         </attvalues>
       </edge>
-      <edge source="EABL" target="Farmers" id="14">
+      <edge source="EABL" target="Farmers" id="9">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_supplier/customer" />
+          <attvalue for="4" value="supplier/customer" />
           <attvalue for="5" value="EABL sustainability report — sources barley from Kenyan farmers via KBL/EAML" />
           <attvalue for="6" value="2020-01-01" />
-          <attvalue for="7" value="EVT-2024-005" />
-          <attvalue for="8" value="direct_supplier/customer" />
-          <attvalue for="9" value="0.85" />
-          <attvalue for="10" value="2024-07-10" />
-          <attvalue for="11" value="Directly connected to EABL via supplier/customer" />
         </attvalues>
       </edge>
-      <edge source="EABL" target="EABL" id="15">
+      <edge source="KenGen" target="Kenya_Power" id="10">
         <attvalues>
-          <attvalue for="7" value="EVT-2024-005" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="0.95" />
-          <attvalue for="10" value="2024-07-10" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by regulatory_change event" />
-        </attvalues>
-      </edge>
-      <edge source="EABL" target="BAT_Kenya" id="16">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-005" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.55" />
-          <attvalue for="10" value="2024-07-10" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (consumer_goods) as event impacting EABL" />
-        </attvalues>
-      </edge>
-      <edge source="EABL" target="British_American_Tobacco_LSE" id="17">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-005" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.55" />
-          <attvalue for="10" value="2024-07-10" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (consumer_goods) as event impacting EABL" />
-        </attvalues>
-      </edge>
-      <edge source="KenGen" target="Kenya_Power" id="18">
-        <attvalues>
-          <attvalue for="4" value="event_propagation_direct_supplier/customer" />
+          <attvalue for="4" value="supplier/customer" />
           <attvalue for="5" value="KenGen annual report FY2024 — KenGen supplies ~60% of Kenya's electricity to KPLC" />
           <attvalue for="6" value="2024-06-30" />
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="direct_supplier/customer" />
-          <attvalue for="9" value="0.85" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="11" value="Directly connected to KenGen via supplier/customer" />
         </attvalues>
       </edge>
-      <edge source="KenGen" target="KCB" id="19">
+      <edge source="KenGen" target="KCB" id="11">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_partner" />
+          <attvalue for="4" value="partner" />
           <attvalue for="5" value="KCB-KenGen financing agreement — KCB leads syndicated loans for KenGen projects" />
           <attvalue for="6" value="2022-06-01" />
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="direct_partner" />
-          <attvalue for="9" value="0.75" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="11" value="Directly connected to KenGen via partner" />
         </attvalues>
       </edge>
-      <edge source="KenGen" target="KenGen" id="20">
+      <edge source="Kenya_Power" target="Energy_Regulatory_Commission" id="12">
         <attvalues>
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="0.95" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by operational_disruption event" />
-        </attvalues>
-      </edge>
-      <edge source="KenGen" target="Energy_Regulatory_Commission" id="21">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="two_hop" />
-          <attvalue for="9" value="0.35" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="4" value="event_propagation_two_hop" />
-          <attvalue for="11" value="Two hops from KenGen via intermediate entities" />
-        </attvalues>
-      </edge>
-      <edge source="KenGen" target="NCBA" id="22">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="two_hop" />
-          <attvalue for="9" value="0.35" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="4" value="event_propagation_two_hop" />
-          <attvalue for="11" value="Two hops from KenGen via intermediate entities" />
-        </attvalues>
-      </edge>
-      <edge source="KenGen" target="Safaricom" id="23">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-003" />
-          <attvalue for="8" value="two_hop" />
-          <attvalue for="9" value="0.35" />
-          <attvalue for="10" value="2024-08-20" />
-          <attvalue for="4" value="event_propagation_two_hop" />
-          <attvalue for="11" value="Two hops from KenGen via intermediate entities" />
-        </attvalues>
-      </edge>
-      <edge source="Kenya_Power" target="Energy_Regulatory_Commission" id="24">
-        <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
           <attvalue for="6" value="2019-12-01" />
-          <attvalue for="7" value="EVT-2024-007" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-09-25" />
-          <attvalue for="11" value="Directly connected to Kenya_Power via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="Kenya_Power" target="Kenya_Power" id="25">
+      <edge source="NCPB" target="Farmers" id="13">
         <attvalues>
-          <attvalue for="7" value="EVT-2024-007" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="1.0" />
-          <attvalue for="10" value="2024-09-25" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by price_hike event" />
-        </attvalues>
-      </edge>
-      <edge source="Kenya_Power" target="KenGen" id="26">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-007" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-09-25" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (energy) as event impacting Kenya_Power" />
-        </attvalues>
-      </edge>
-      <edge source="NCPB" target="Farmers" id="27">
-        <attvalues>
-          <attvalue for="4" value="event_propagation_direct_distributor" />
+          <attvalue for="4" value="distributor" />
           <attvalue for="5" value="NCPB mandate — strategic grain reserve and fertilizer subsidy distribution" />
           <attvalue for="6" value="1985-01-01" />
-          <attvalue for="7" value="EVT-2024-006" />
-          <attvalue for="8" value="direct_distributor" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-12-05" />
-          <attvalue for="11" value="Directly connected to NCPB via distributor" />
         </attvalues>
       </edge>
-      <edge source="NCPB" target="NCPB" id="28">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-006" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="1.0" />
-          <attvalue for="10" value="2024-12-05" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by policy_announcement event" />
-        </attvalues>
-      </edge>
-      <edge source="NCPB" target="Yara_East_Africa" id="29">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-006" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-12-05" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (agriculture) as event impacting NCPB" />
-        </attvalues>
-      </edge>
-      <edge source="Yara_East_Africa" target="Farmers" id="30">
+      <edge source="Yara_East_Africa" target="Farmers" id="14">
         <attvalues>
           <attvalue for="4" value="supplier/customer" />
           <attvalue for="5" value="Yara East Africa corporate website — fertilizer supply to Kenyan farmers" />
           <attvalue for="6" value="2015-01-01" />
         </attvalues>
       </edge>
-      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="31">
+      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="15">
         <attvalues>
           <attvalue for="4" value="parent/subsidiary" />
           <attvalue for="5" value="BAT plc annual report — BAT Kenya is a subsidiary of British American Tobacco plc" />
           <attvalue for="6" value="2000-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="KCB" id="32">
+      <edge source="CBK" target="KCB" id="16">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="11" value="Directly connected to CBK via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Equity_Bank" id="33">
+      <edge source="CBK" target="Equity_Bank" id="17">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="11" value="Directly connected to CBK via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Absa_Kenya" id="34">
+      <edge source="CBK" target="Absa_Kenya" id="18">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="11" value="Directly connected to CBK via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Cooperative_Bank" id="35">
+      <edge source="CBK" target="Cooperative_Bank" id="19">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="11" value="Directly connected to CBK via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="NCBA" id="36">
+      <edge source="CBK" target="NCBA" id="20">
         <attvalues>
-          <attvalue for="4" value="event_propagation_direct_regulator/regulated" />
+          <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct_regulator/regulated" />
-          <attvalue for="9" value="0.83" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="11" value="Directly connected to CBK via regulator/regulated" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="CBK" id="37">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="1.0" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by monetary_policy event" />
-        </attvalues>
-      </edge>
-      <edge source="CBK" target="Standard_Chartered_UK" id="38">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="same_sector" />
-          <attvalue for="9" value="0.61" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="4" value="event_propagation_same_sector" />
-          <attvalue for="11" value="Same sector (banking) as event impacting CBK" />
-        </attvalues>
-      </edge>
-      <edge source="CBK" target="Safaricom" id="39">
-        <attvalues>
-          <attvalue for="7" value="EVT-2024-002" />
-          <attvalue for="8" value="two_hop" />
-          <attvalue for="9" value="0.39" />
-          <attvalue for="10" value="2024-10-02" />
-          <attvalue for="4" value="event_propagation_two_hop" />
-          <attvalue for="11" value="Two hops from CBK via intermediate entities" />
-        </attvalues>
-      </edge>
-      <edge source="Standard_Chartered_UK" target="Absa_Kenya" id="40">
+      <edge source="Standard_Chartered_UK" target="Absa_Kenya" id="21">
         <attvalues>
           <attvalue for="4" value="investor/investee" />
           <attvalue for="5" value="Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links." />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Diageo_LSE" target="EABL" id="22">
+        <attvalues>
+          <attvalue for="4" value="parent/subsidiary" />
+          <attvalue for="5" value="Diageo plc annual report — Diageo holds 50.03% stake in EABL" />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Vodafone_LSE" target="Safaricom" id="23">
+        <attvalues>
+          <attvalue for="4" value="investor/investee" />
+          <attvalue for="5" value="Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017" />
           <attvalue for="6" value="2000-01-01" />
         </attvalues>
       </edge>

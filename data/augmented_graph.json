@@ -1,5 +1,7 @@
 {
   "directed": true,
+  "data_mode": "real_rss",
+  "generated_at": "2026-07-17T16:26:27.441267",
   "nodes": [
     {
       "id": "Safaricom",
@@ -140,54 +142,68 @@
       "sector": "banking",
       "ticker": "STAN.L",
       "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy"
+    },
+    {
+      "id": "Diageo_LSE",
+      "type": "company",
+      "sector": "consumer_goods",
+      "ticker": "DGE.L",
+      "description": "Diageo plc (LSE), parent company of EABL via 50.03% stake"
+    },
+    {
+      "id": "Vodafone_LSE",
+      "type": "company",
+      "sector": "telecom",
+      "ticker": "VOD.L",
+      "description": "Vodafone Group (LSE), founding partner of Safaricom M-Pesa"
     }
   ],
   "edges": [
     {
       "source": "Safaricom",
       "target": "Airtel_Kenya",
-      "relationship_type": "event_propagation_direct_competitor",
+      "relationship_type": "event_propagation_graph_competitor",
       "source_ref": "Communications Authority of Kenya market share reports — telecom competition",
       "date_confirmed": "2015-01-01",
-      "event_id": "EVT-2024-001",
-      "propagation_type": "direct_competitor",
-      "confidence": 0.75,
-      "date": "2024-09-15",
-      "description": "Directly connected to Safaricom via competitor"
+      "event_id": "RSS-0002",
+      "propagation_type": "graph_competitor",
+      "confidence": 0.7,
+      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "description": "Connected to Safaricom via competitor"
     },
     {
       "source": "Safaricom",
       "target": "Telkom_Kenya",
-      "relationship_type": "event_propagation_direct_competitor",
+      "relationship_type": "event_propagation_graph_competitor",
       "source_ref": "Communications Authority of Kenya market share reports — telecom competition",
       "date_confirmed": "2015-01-01",
-      "event_id": "EVT-2024-001",
-      "propagation_type": "direct_competitor",
-      "confidence": 0.75,
-      "date": "2024-09-15",
-      "description": "Directly connected to Safaricom via competitor"
+      "event_id": "RSS-0002",
+      "propagation_type": "graph_competitor",
+      "confidence": 0.7,
+      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "description": "Connected to Safaricom via competitor"
     },
     {
       "source": "Safaricom",
       "target": "M-Pesa",
-      "relationship_type": "event_propagation_direct_parent/subsidiary",
+      "relationship_type": "event_propagation_graph_parent/subsidiary",
       "source_ref": "Safaricom corporate structure — M-Pesa is Safaricom's mobile money product",
       "date_confirmed": "2007-03-01",
-      "event_id": "EVT-2024-001",
-      "propagation_type": "direct_parent/subsidiary",
+      "event_id": "RSS-0002",
+      "propagation_type": "graph_parent/subsidiary",
       "confidence": 0.85,
-      "date": "2024-09-15",
-      "description": "Directly connected to Safaricom via parent/subsidiary"
+      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "description": "Connected to Safaricom via parent/subsidiary"
     },
     {
       "source": "Safaricom",
       "target": "Safaricom",
-      "event_id": "EVT-2024-001",
+      "event_id": "RSS-0002",
       "propagation_type": "direct",
       "confidence": 0.95,
-      "date": "2024-09-15",
+      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
       "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by regulatory_fine event"
+      "description": "Directly affected by general event"
     },
     {
       "source": "KCB",
@@ -206,64 +222,9 @@
     {
       "source": "Equity_Bank",
       "target": "Cooperative_Bank",
-      "relationship_type": "event_propagation_direct_competitor",
+      "relationship_type": "competitor",
       "source_ref": "NSE banking sector reports — commercial banking competition",
-      "date_confirmed": "2010-01-01",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "direct_competitor",
-      "confidence": 0.83,
-      "date": "2024-11-01",
-      "description": "Directly connected to Equity_Bank via competitor"
-    },
-    {
-      "source": "Equity_Bank",
-      "target": "Equity_Bank",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "direct",
-      "confidence": 1.0,
-      "date": "2024-11-01",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by earnings_surprise event"
-    },
-    {
-      "source": "Equity_Bank",
-      "target": "KCB",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-11-01",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (banking) as event impacting Equity_Bank"
-    },
-    {
-      "source": "Equity_Bank",
-      "target": "Absa_Kenya",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-11-01",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (banking) as event impacting Equity_Bank"
-    },
-    {
-      "source": "Equity_Bank",
-      "target": "NCBA",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-11-01",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (banking) as event impacting Equity_Bank"
-    },
-    {
-      "source": "Equity_Bank",
-      "target": "Standard_Chartered_UK",
-      "event_id": "EVT-2024-004",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-11-01",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (banking) as event impacting Equity_Bank"
+      "date_confirmed": "2010-01-01"
     },
     {
       "source": "Absa_Kenya",
@@ -282,172 +243,37 @@
     {
       "source": "EABL",
       "target": "Farmers",
-      "relationship_type": "event_propagation_direct_supplier/customer",
+      "relationship_type": "supplier/customer",
       "source_ref": "EABL sustainability report — sources barley from Kenyan farmers via KBL/EAML",
-      "date_confirmed": "2020-01-01",
-      "event_id": "EVT-2024-005",
-      "propagation_type": "direct_supplier/customer",
-      "confidence": 0.85,
-      "date": "2024-07-10",
-      "description": "Directly connected to EABL via supplier/customer"
-    },
-    {
-      "source": "EABL",
-      "target": "EABL",
-      "event_id": "EVT-2024-005",
-      "propagation_type": "direct",
-      "confidence": 0.95,
-      "date": "2024-07-10",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by regulatory_change event"
-    },
-    {
-      "source": "EABL",
-      "target": "BAT_Kenya",
-      "event_id": "EVT-2024-005",
-      "propagation_type": "same_sector",
-      "confidence": 0.55,
-      "date": "2024-07-10",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (consumer_goods) as event impacting EABL"
-    },
-    {
-      "source": "EABL",
-      "target": "British_American_Tobacco_LSE",
-      "event_id": "EVT-2024-005",
-      "propagation_type": "same_sector",
-      "confidence": 0.55,
-      "date": "2024-07-10",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (consumer_goods) as event impacting EABL"
+      "date_confirmed": "2020-01-01"
     },
     {
       "source": "KenGen",
       "target": "Kenya_Power",
-      "relationship_type": "event_propagation_direct_supplier/customer",
+      "relationship_type": "supplier/customer",
       "source_ref": "KenGen annual report FY2024 — KenGen supplies ~60% of Kenya's electricity to KPLC",
-      "date_confirmed": "2024-06-30",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "direct_supplier/customer",
-      "confidence": 0.85,
-      "date": "2024-08-20",
-      "description": "Directly connected to KenGen via supplier/customer"
+      "date_confirmed": "2024-06-30"
     },
     {
       "source": "KenGen",
       "target": "KCB",
-      "relationship_type": "event_propagation_direct_partner",
+      "relationship_type": "partner",
       "source_ref": "KCB-KenGen financing agreement — KCB leads syndicated loans for KenGen projects",
-      "date_confirmed": "2022-06-01",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "direct_partner",
-      "confidence": 0.75,
-      "date": "2024-08-20",
-      "description": "Directly connected to KenGen via partner"
-    },
-    {
-      "source": "KenGen",
-      "target": "KenGen",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "direct",
-      "confidence": 0.95,
-      "date": "2024-08-20",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by operational_disruption event"
-    },
-    {
-      "source": "KenGen",
-      "target": "Energy_Regulatory_Commission",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "two_hop",
-      "confidence": 0.35,
-      "date": "2024-08-20",
-      "relationship_type": "event_propagation_two_hop",
-      "description": "Two hops from KenGen via intermediate entities"
-    },
-    {
-      "source": "KenGen",
-      "target": "NCBA",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "two_hop",
-      "confidence": 0.35,
-      "date": "2024-08-20",
-      "relationship_type": "event_propagation_two_hop",
-      "description": "Two hops from KenGen via intermediate entities"
-    },
-    {
-      "source": "KenGen",
-      "target": "Safaricom",
-      "event_id": "EVT-2024-003",
-      "propagation_type": "two_hop",
-      "confidence": 0.35,
-      "date": "2024-08-20",
-      "relationship_type": "event_propagation_two_hop",
-      "description": "Two hops from KenGen via intermediate entities"
+      "date_confirmed": "2022-06-01"
     },
     {
       "source": "Kenya_Power",
       "target": "Energy_Regulatory_Commission",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
-      "date_confirmed": "2019-12-01",
-      "event_id": "EVT-2024-007",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-09-25",
-      "description": "Directly connected to Kenya_Power via regulator/regulated"
-    },
-    {
-      "source": "Kenya_Power",
-      "target": "Kenya_Power",
-      "event_id": "EVT-2024-007",
-      "propagation_type": "direct",
-      "confidence": 1.0,
-      "date": "2024-09-25",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by price_hike event"
-    },
-    {
-      "source": "Kenya_Power",
-      "target": "KenGen",
-      "event_id": "EVT-2024-007",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-09-25",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (energy) as event impacting Kenya_Power"
+      "date_confirmed": "2019-12-01"
     },
     {
       "source": "NCPB",
       "target": "Farmers",
-      "relationship_type": "event_propagation_direct_distributor",
+      "relationship_type": "distributor",
       "source_ref": "NCPB mandate — strategic grain reserve and fertilizer subsidy distribution",
-      "date_confirmed": "1985-01-01",
-      "event_id": "EVT-2024-006",
-      "propagation_type": "direct_distributor",
-      "confidence": 0.83,
-      "date": "2024-12-05",
-      "description": "Directly connected to NCPB via distributor"
-    },
-    {
-      "source": "NCPB",
-      "target": "NCPB",
-      "event_id": "EVT-2024-006",
-      "propagation_type": "direct",
-      "confidence": 1.0,
-      "date": "2024-12-05",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by policy_announcement event"
-    },
-    {
-      "source": "NCPB",
-      "target": "Yara_East_Africa",
-      "event_id": "EVT-2024-006",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-12-05",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (agriculture) as event impacting NCPB"
+      "date_confirmed": "1985-01-01"
     },
     {
       "source": "Yara_East_Africa",
@@ -466,98 +292,57 @@
     {
       "source": "CBK",
       "target": "KCB",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Central Bank of Kenya Act — CBK regulates all commercial banks",
-      "date_confirmed": "1966-01-01",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-10-02",
-      "description": "Directly connected to CBK via regulator/regulated"
+      "date_confirmed": "1966-01-01"
     },
     {
       "source": "CBK",
       "target": "Equity_Bank",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Central Bank of Kenya Act — CBK regulates all commercial banks",
-      "date_confirmed": "1966-01-01",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-10-02",
-      "description": "Directly connected to CBK via regulator/regulated"
+      "date_confirmed": "1966-01-01"
     },
     {
       "source": "CBK",
       "target": "Absa_Kenya",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Central Bank of Kenya Act — CBK regulates all commercial banks",
-      "date_confirmed": "1966-01-01",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-10-02",
-      "description": "Directly connected to CBK via regulator/regulated"
+      "date_confirmed": "1966-01-01"
     },
     {
       "source": "CBK",
       "target": "Cooperative_Bank",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Central Bank of Kenya Act — CBK regulates all commercial banks",
-      "date_confirmed": "1966-01-01",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-10-02",
-      "description": "Directly connected to CBK via regulator/regulated"
+      "date_confirmed": "1966-01-01"
     },
     {
       "source": "CBK",
       "target": "NCBA",
-      "relationship_type": "event_propagation_direct_regulator/regulated",
+      "relationship_type": "regulator/regulated",
       "source_ref": "Central Bank of Kenya Act — CBK regulates all commercial banks",
-      "date_confirmed": "1966-01-01",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct_regulator/regulated",
-      "confidence": 0.83,
-      "date": "2024-10-02",
-      "description": "Directly connected to CBK via regulator/regulated"
-    },
-    {
-      "source": "CBK",
-      "target": "CBK",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "direct",
-      "confidence": 1.0,
-      "date": "2024-10-02",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by monetary_policy event"
-    },
-    {
-      "source": "CBK",
-      "target": "Standard_Chartered_UK",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "same_sector",
-      "confidence": 0.61,
-      "date": "2024-10-02",
-      "relationship_type": "event_propagation_same_sector",
-      "description": "Same sector (banking) as event impacting CBK"
-    },
-    {
-      "source": "CBK",
-      "target": "Safaricom",
-      "event_id": "EVT-2024-002",
-      "propagation_type": "two_hop",
-      "confidence": 0.39,
-      "date": "2024-10-02",
-      "relationship_type": "event_propagation_two_hop",
-      "description": "Two hops from CBK via intermediate entities"
+      "date_confirmed": "1966-01-01"
     },
     {
       "source": "Standard_Chartered_UK",
       "target": "Absa_Kenya",
       "relationship_type": "investor/investee",
       "source_ref": "Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links.",
+      "date_confirmed": "2000-01-01"
+    },
+    {
+      "source": "Diageo_LSE",
+      "target": "EABL",
+      "relationship_type": "parent/subsidiary",
+      "source_ref": "Diageo plc annual report — Diageo holds 50.03% stake in EABL",
+      "date_confirmed": "2000-01-01"
+    },
+    {
+      "source": "Vodafone_LSE",
+      "target": "Safaricom",
+      "relationship_type": "investor/investee",
+      "source_ref": "Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017",
       "date_confirmed": "2000-01-01"
     }
   ]

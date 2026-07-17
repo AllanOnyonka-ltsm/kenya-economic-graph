@@ -176,6 +176,22 @@
           <attvalue for="3" value="Standard Chartered plc (LSE), major investor in Absa Kenya legacy" />
         </attvalues>
       </node>
+      <node id="Diageo_LSE" label="Diageo_LSE">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="consumer_goods" />
+          <attvalue for="2" value="DGE.L" />
+          <attvalue for="3" value="Diageo plc (LSE), parent company of EABL via 50.03% stake" />
+        </attvalues>
+      </node>
+      <node id="Vodafone_LSE" label="Vodafone_LSE">
+        <attvalues>
+          <attvalue for="0" value="company" />
+          <attvalue for="1" value="telecom" />
+          <attvalue for="2" value="VOD.L" />
+          <attvalue for="3" value="Vodafone Group (LSE), founding partner of Safaricom M-Pesa" />
+        </attvalues>
+      </node>
     </nodes>
     <edges>
       <edge source="Safaricom" target="Airtel_Kenya" id="0">
@@ -322,6 +338,20 @@
         <attvalues>
           <attvalue for="4" value="investor/investee" />
           <attvalue for="5" value="Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links." />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Diageo_LSE" target="EABL" id="21">
+        <attvalues>
+          <attvalue for="4" value="parent/subsidiary" />
+          <attvalue for="5" value="Diageo plc annual report — Diageo holds 50.03% stake in EABL" />
+          <attvalue for="6" value="2000-01-01" />
+        </attvalues>
+      </edge>
+      <edge source="Vodafone_LSE" target="Safaricom" id="22">
+        <attvalues>
+          <attvalue for="4" value="investor/investee" />
+          <attvalue for="5" value="Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017" />
           <attvalue for="6" value="2000-01-01" />
         </attvalues>
       </edge>

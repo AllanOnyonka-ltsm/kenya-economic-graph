@@ -1,6 +1,6 @@
 # Kenya Economic Knowledge Graph — Baseline Comparison
 
-*Generated: 2026-07-17 02:22*
+*Generated: 2026-07-17 16:27*
 
 ## Summary
 
@@ -8,10 +8,10 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Precision | Recall | F1-Score | TP | FP | FN |
 |----------|-----------|--------|----------|----|----|----|
-| Graph Propagation | 45.0% | 27.3% | 34.0% | 9 | 11 | 24 |
-| Random Baseline | 50.0% | 30.3% | 37.7% | 10 | 10 | 23 |
-| Sector-Based | 43.5% | 60.6% | 50.6% | 20 | 26 | 13 |
-| Market-Cap Baseline | 40.0% | 24.2% | 30.2% | 8 | 12 | 25 |
+| Graph Propagation | 60.0% | 28.6% | 38.7% | 12 | 8 | 30 |
+| Random Baseline | 35.0% | 16.7% | 22.6% | 7 | 13 | 35 |
+| Sector-Based | 51.0% | 61.9% | 55.9% | 26 | 25 | 16 |
+| Market-Cap Baseline | 50.0% | 23.8% | 32.3% | 10 | 10 | 32 |
 
 ## Per-Event Analysis
 
@@ -23,10 +23,10 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 6 | 2 | 4 | 7 | 9 |
-| Random | 6 | 3 | 3 | 6 | 9 |
-| Sector-Based | 6 | 2 | 4 | 7 | 9 |
-| Market-Cap | 6 | 2 | 4 | 7 | 9 |
+| Graph Propagation | 6 | 3 | 3 | 7 | 10 |
+| Random | 6 | 2 | 4 | 8 | 10 |
+| Sector-Based | 6 | 3 | 3 | 7 | 10 |
+| Market-Cap | 6 | 2 | 4 | 8 | 10 |
 
 ### EVT-HIST-002: Kenya 2022 General Election
 
@@ -36,9 +36,9 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 5 | 3 | 2 | 4 | 7 |
-| Random | 5 | 2 | 3 | 5 | 7 |
-| Sector-Based | 14 | 6 | 8 | 1 | 7 |
+| Graph Propagation | 5 | 2 | 3 | 5 | 7 |
+| Random | 5 | 0 | 5 | 7 | 7 |
+| Sector-Based | 16 | 6 | 10 | 1 | 7 |
 | Market-Cap | 5 | 2 | 3 | 5 | 7 |
 
 ### EVT-HIST-003: COVID-19 First Lockdown
@@ -49,10 +49,10 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 6 | 3 | 3 | 8 | 11 |
-| Random | 6 | 3 | 3 | 8 | 11 |
-| Sector-Based | 17 | 9 | 8 | 2 | 11 |
-| Market-Cap | 6 | 3 | 3 | 8 | 11 |
+| Graph Propagation | 6 | 5 | 1 | 7 | 12 |
+| Random | 6 | 2 | 4 | 10 | 12 |
+| Sector-Based | 19 | 12 | 7 | 0 | 12 |
+| Market-Cap | 6 | 5 | 1 | 7 | 12 |
 
 ### EVT-HIST-005: Safaricom M-Pesa Expansion 2024
 
@@ -62,10 +62,10 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 3 | 1 | 2 | 5 | 6 |
-| Random | 3 | 0 | 3 | 6 | 6 |
-| Sector-Based | 9 | 3 | 6 | 3 | 6 |
-| Market-Cap | 3 | 1 | 2 | 5 | 6 |
+| Graph Propagation | 3 | 2 | 1 | 11 | 13 |
+| Random | 3 | 2 | 1 | 11 | 13 |
+| Sector-Based | 10 | 5 | 5 | 8 | 13 |
+| Market-Cap | 3 | 1 | 2 | 12 | 13 |
 
 ## Methodology
 

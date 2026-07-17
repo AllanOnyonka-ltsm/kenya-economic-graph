@@ -140,6 +140,20 @@
       "sector": "banking",
       "ticker": "STAN.L",
       "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy"
+    },
+    {
+      "id": "Diageo_LSE",
+      "type": "company",
+      "sector": "consumer_goods",
+      "ticker": "DGE.L",
+      "description": "Diageo plc (LSE), parent company of EABL via 50.03% stake"
+    },
+    {
+      "id": "Vodafone_LSE",
+      "type": "company",
+      "sector": "telecom",
+      "ticker": "VOD.L",
+      "description": "Vodafone Group (LSE), founding partner of Safaricom M-Pesa"
     }
   ],
   "edges": [
@@ -288,6 +302,20 @@
       "target": "Absa_Kenya",
       "relationship_type": "investor/investee",
       "source_ref": "Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links.",
+      "date_confirmed": "2000-01-01"
+    },
+    {
+      "source": "Diageo_LSE",
+      "target": "EABL",
+      "relationship_type": "parent/subsidiary",
+      "source_ref": "Diageo plc annual report — Diageo holds 50.03% stake in EABL",
+      "date_confirmed": "2000-01-01"
+    },
+    {
+      "source": "Vodafone_LSE",
+      "target": "Safaricom",
+      "relationship_type": "investor/investee",
+      "source_ref": "Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017",
       "date_confirmed": "2000-01-01"
     }
   ]

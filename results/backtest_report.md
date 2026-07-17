@@ -1,6 +1,6 @@
 # Kenya Economic Knowledge Graph — Backtest Report
 
-*Generated: 2026-07-17 02:20*
+*Generated: 2026-07-17 16:27*
 
 ## Summary
 
@@ -8,10 +8,10 @@
 |--------|-------|
 | Events tested | 4 |
 | Total entity-event pairs | 19 |
-| Direction matches | 9 |
-| Direction accuracy | 47.4% |
-| Graph nodes | 20 |
-| Graph edges | 21 |
+| Direction matches | 12 |
+| Direction accuracy | 63.2% |
+| Graph nodes | 22 |
+| Graph edges | 23 |
 
 ## Per-Event Breakdown
 
@@ -19,56 +19,56 @@
 
 - **Expected direction**: negative
 - **Entities tested**: 5
-- **Direction matches**: 2/5 (40.0%)
+- **Direction matches**: 3/5 (60.0%)
 
 | Entity | Depth | Prop. Score | Post-Return | Expected | Match |
 |--------|-------|-------------|-------------|----------|-------|
-| KCB | 1 | 0.7500 | +5.13% | negative | [NO] |
-| Equity_Bank | 1 | 0.7500 | +1.00% | negative | [NO] |
-| Absa_Kenya | 1 | 0.7500 | -0.68% | negative | [OK] |
-| Cooperative_Bank | 1 | 0.7500 | -1.54% | negative | [OK] |
-| NCBA | 1 | 0.7500 | +1.15% | negative | [NO] |
+| KCB | 1 | 0.7500 | -5.38% | negative | [OK] |
+| Equity_Bank | 1 | 0.7500 | +2.01% | negative | [NO] |
+| Absa_Kenya | 1 | 0.7500 | -1.33% | negative | [OK] |
+| Cooperative_Bank | 1 | 0.7500 | -3.11% | negative | [OK] |
+| NCBA | 1 | 0.7500 | +2.07% | negative | [NO] |
 
 ### EVT-HIST-002: Kenya 2022 General Election
 
 - **Expected direction**: negative
 - **Entities tested**: 5
-- **Direction matches**: 3/5 (60.0%)
+- **Direction matches**: 2/5 (40.0%)
 
 | Entity | Depth | Prop. Score | Post-Return | Expected | Match |
 |--------|-------|-------------|-------------|----------|-------|
-| KCB | 1 | 0.7500 | -3.28% | negative | [OK] |
-| Equity_Bank | 1 | 0.7500 | +0.98% | negative | [NO] |
-| Absa_Kenya | 1 | 0.7500 | -0.66% | negative | [OK] |
-| Cooperative_Bank | 1 | 0.7500 | +3.41% | negative | [NO] |
-| NCBA | 1 | 0.7500 | -1.68% | negative | [OK] |
+| KCB | 1 | 0.7500 | +0.13% | negative | [NO] |
+| Equity_Bank | 1 | 0.7500 | -5.81% | negative | [OK] |
+| Absa_Kenya | 1 | 0.7500 | -0.14% | negative | [NO] |
+| Cooperative_Bank | 1 | 0.7500 | +2.87% | negative | [NO] |
+| NCBA | 1 | 0.7500 | -7.39% | negative | [OK] |
 
 ### EVT-HIST-003: COVID-19 First Lockdown
 
 - **Expected direction**: negative
 - **Entities tested**: 6
-- **Direction matches**: 3/6 (50.0%)
+- **Direction matches**: 5/6 (83.3%)
 
 | Entity | Depth | Prop. Score | Post-Return | Expected | Match |
 |--------|-------|-------------|-------------|----------|-------|
-| KCB | 1 | 0.7500 | -1.12% | negative | [OK] |
-| Equity_Bank | 1 | 0.7500 | +4.35% | negative | [NO] |
-| Absa_Kenya | 1 | 0.7500 | +5.78% | negative | [NO] |
-| Cooperative_Bank | 1 | 0.7500 | -0.68% | negative | [OK] |
-| NCBA | 1 | 0.7500 | -5.13% | negative | [OK] |
-| Safaricom | 2 | 0.4500 | +1.25% | negative | [NO] |
+| KCB | 1 | 0.7500 | -0.85% | negative | [OK] |
+| Equity_Bank | 1 | 0.7500 | -3.66% | negative | [OK] |
+| Absa_Kenya | 1 | 0.7500 | -1.23% | negative | [OK] |
+| Cooperative_Bank | 1 | 0.7500 | -4.89% | negative | [OK] |
+| NCBA | 1 | 0.7500 | +1.50% | negative | [NO] |
+| Safaricom | 2 | 0.4500 | -6.55% | negative | [OK] |
 
 ### EVT-HIST-005: Safaricom M-Pesa Expansion 2024
 
 - **Expected direction**: positive
 - **Entities tested**: 3
-- **Direction matches**: 1/3 (33.3%)
+- **Direction matches**: 2/3 (66.7%)
 
 | Entity | Depth | Prop. Score | Post-Return | Expected | Match |
 |--------|-------|-------------|-------------|----------|-------|
-| M-Pesa | 1 | 0.9000 | +2.29% | positive | [OK] |
-| Airtel_Kenya | 1 | 0.7000 | -0.39% | positive | [NO] |
-| Telkom_Kenya | 1 | 0.7000 | -4.93% | positive | [NO] |
+| M-Pesa | 1 | 0.9000 | +2.08% | positive | [OK] |
+| Airtel_Kenya | 1 | 0.7000 | +6.43% | positive | [OK] |
+| Telkom_Kenya | 1 | 0.7000 | -4.74% | positive | [NO] |
 
 ## Overall Performance
 
@@ -76,23 +76,23 @@
 
 | Event | Accuracy | Avg Prop. Score | Avg Post-Return |
 |-------|----------|-----------------|-----------------|
-| CBK Rate Hike 2023 | 40.0% | 0.7500 | +1.01% |
-| Kenya 2022 General Election | 60.0% | 0.7500 | -0.25% |
-| COVID-19 First Lockdown | 50.0% | 0.7000 | +0.74% |
-| Safaricom M-Pesa Expansion 2024 | 33.3% | 0.7667 | -1.01% |
+| CBK Rate Hike 2023 | 60.0% | 0.7500 | -1.15% |
+| Kenya 2022 General Election | 40.0% | 0.7500 | -2.07% |
+| COVID-19 First Lockdown | 83.3% | 0.7000 | -2.61% |
+| Safaricom M-Pesa Expansion 2024 | 66.7% | 0.7667 | +1.26% |
 
 ### Best Predicted Entities
 
 | Entity | Correct | Total | Accuracy |
 |--------|---------|-------|----------|
+| Airtel_Kenya | 1 | 1 | 100.0% |
+| Safaricom | 1 | 1 | 100.0% |
 | M-Pesa | 1 | 1 | 100.0% |
 | Absa_Kenya | 2 | 3 | 66.7% |
 | Cooperative_Bank | 2 | 3 | 66.7% |
-| NCBA | 2 | 3 | 66.7% |
 | KCB | 2 | 3 | 66.7% |
-| Equity_Bank | 0 | 3 | 0.0% |
-| Airtel_Kenya | 0 | 1 | 0.0% |
-| Safaricom | 0 | 1 | 0.0% |
+| Equity_Bank | 2 | 3 | 66.7% |
+| NCBA | 1 | 3 | 33.3% |
 | Telkom_Kenya | 0 | 1 | 0.0% |
 
 ## Methodology

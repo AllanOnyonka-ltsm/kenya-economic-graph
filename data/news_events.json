@@ -1,0 +1,34 @@
+{
+  "data_mode": "real_rss",
+  "total_events": 2,
+  "generated_at": "2026-07-17T16:26:27.438267",
+  "events": [
+    {
+      "event_id": "RSS-0001",
+      "source": "The Standard",
+      "date": "Thu, 16 Jul 2026 00:00:00 +0300",
+      "entity": "Safaricom",
+      "type": "general",
+      "description": "Safaricom, KPC receipts to push Kenya's forex reserves to 7-month high - CBK",
+      "url": "https://www.standardmedia.co.ke/business/article/2001552901/safaricom-kpc-receipts-to-push-kenya-s-forex-reserves-to-7-month-high-cbk",
+      "entities_found": [
+        "Safaricom",
+        "CBK"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "event_id": "RSS-0002",
+      "source": "AllAfrica Kenya",
+      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "entity": "Safaricom",
+      "type": "general",
+      "description": "Stanbic Bank Apppoints Safaricom Executive Michael Mutiga As Kenya CEO",
+      "url": "https://allafrica.com/stories/202607170361.html",
+      "entities_found": [
+        "Safaricom"
+      ],
+      "confidence": 0.35
+    }
+  ]
+}
