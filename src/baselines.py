@@ -14,62 +14,20 @@ Outputs: results/baseline_comparison.md
 import os
 import json
 import random
+import statistics
 import warnings
 from datetime import datetime
 
-import networkx as nx
-import numpy as np
 import pandas as pd
+
+from propagation import (
+    HISTORICAL_EVENTS, RESULTS_DIR,
+    bfs_propagate, is_priceable, load_price_data, load_seed_graph,
+)
 
 warnings.filterwarnings('ignore')
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
-RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
-
-# Historical events (same as backtest.py)
-HISTORICAL_EVENTS = [
-    {
-        "event_id": "EVT-HIST-001",
-        "name": "CBK Rate Hike 2023",
-        "date": "2023-03-29",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking"],
-        "expected_direction": "negative",
-        "window_days": 5,
-        "max_depth": 2,
-    },
-    {
-        "event_id": "EVT-HIST-002",
-        "name": "Kenya 2022 General Election",
-        "date": "2022-08-09",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking", "telecom", "energy", "consumer_goods"],
-        "expected_direction": "negative",
-        "window_days": 5,
-        "max_depth": 1,
-    },
-    {
-        "event_id": "EVT-HIST-003",
-        "name": "COVID-19 First Lockdown",
-        "date": "2020-03-15",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking", "telecom", "energy", "consumer_goods", "agriculture"],
-        "expected_direction": "negative",
-        "window_days": 5,
-        "max_depth": 2,
-    },
-    {
-        "event_id": "EVT-HIST-005",
-        "name": "Safaricom M-Pesa Expansion 2024",
-        "date": "2024-07-01",
-        "source_entity": "Safaricom",
-        "affected_sectors": ["telecom", "fintech", "banking"],
-        "expected_direction": "positive",
-        "window_days": 5,
-        "max_depth": 2,
-    },
-]
+RANDOM_DRAWS = 1000
 
 # Entity market caps (approximate, for market-cap baseline)
 ENTITY_MARKET_CAPS = {
@@ -83,41 +41,9 @@ ENTITY_MARKET_CAPS = {
     'Cooperative_Bank': 80_000_000_000,
     'KenGen': 60_000_000_000,
     'Kenya_Power': 40_000_000_000,
-    'M-Pesa': 300_000_000_000,
-    'Airtel_Kenya': 100_000_000_000,
-    'Telkom_Kenya': 30_000_000_000,
     'British_American_Tobacco_LSE': 500_000_000_000,
     'Standard_Chartered_UK': 400_000_000_000,
-    'NCPB': 50_000_000_000,
-    'Yara_East_Africa': 30_000_000_000,
-    'Farmers': 10_000_000_000,
-    'CBK': 1_000_000_000,
-    'Energy_Regulatory_Commission': 1_000_000_000,
 }
-
-
-def load_seed_graph():
-    """Load the seed graph from JSON."""
-    json_path = os.path.join(DATA_DIR, 'seed_graph.json')
-    with open(json_path, 'r', encoding='utf-8') as f:
-        data = json.load(f)
-
-    G = nx.DiGraph()
-    for node in data['nodes']:
-        attrs = {k: v for k, v in node.items() if k != 'id'}
-        G.add_node(node['id'], **attrs)
-    for edge in data['edges']:
-        attrs = {k: v for k, v in edge.items() if k not in ('source', 'target')}
-        G.add_edge(edge['source'], edge['target'], **attrs)
-    return G
-
-
-def load_price_data():
-    """Load price data from parquet file."""
-    parquet_path = os.path.join(DATA_DIR, 'price_data.parquet')
-    if not os.path.exists(parquet_path):
-        return None
-    return pd.read_parquet(parquet_path)
 
 
 def compute_event_window_return(price_df, entity_name, event_date, window_days=5):
@@ -147,38 +73,21 @@ def compute_event_window_return(price_df, entity_name, event_date, window_days=5
 
 def get_graph_predictions(G, event, all_entities):
     """Get graph-propagation predictions for an event."""
-    source = event['source_entity']
-    expected_dir = event['expected_direction']
-
-    # BFS from source
-    predicted = set()
-    visited = {source}
-    queue = [(source, 0)]
-
-    while queue:
-        current, depth = queue.pop(0)
-        if depth >= event['max_depth']:
-            continue
-        for neighbor in G.neighbors(current):
-            if neighbor not in visited:
-                visited.add(neighbor)
-                predicted.add(neighbor)
-                queue.append((neighbor, depth + 1))
-
-    # Map to direction
-    predictions = {}
-    for entity in predicted:
-        if entity in all_entities:
-            predictions[entity] = expected_dir
-    return predictions
+    propagated = bfs_propagate(
+        G, event['source_entity'], event['date'],
+        max_depth=event['max_depth'],
+        confidence_threshold=event['confidence_threshold'],
+    )
+    return {p['entity']: event['expected_direction']
+            for p in propagated if p['entity'] in all_entities}
 
 
-def get_random_predictions(event, all_entities, n_predictions=5):
+def get_random_predictions(event, all_entities, rng, n_predictions=5):
     """Get random baseline predictions."""
-    candidates = [e for e in all_entities if e != event['source_entity']]
+    candidates = sorted(e for e in all_entities if e != event['source_entity'])
     if len(candidates) < n_predictions:
         n_predictions = len(candidates)
-    selected = random.sample(candidates, n_predictions)
+    selected = rng.sample(candidates, n_predictions)
     return {e: event['expected_direction'] for e in selected}
 
 
@@ -195,15 +104,19 @@ def get_sector_predictions(G, event, all_entities):
     return predictions
 
 
+def missing_market_caps(event, all_entities):
+    return sorted(e for e in all_entities
+                  if e != event['source_entity'] and e not in ENTITY_MARKET_CAPS)
+
+
 def get_market_cap_predictions(event, all_entities, n_predictions=5):
     """Get market-cap baseline predictions (largest entities)."""
-    candidates = [(e, ENTITY_MARKET_CAPS.get(e, 0)) for e in all_entities if e != event['source_entity']]
-    candidates.sort(key=lambda x: x[1], reverse=True)
-    selected = [c[0] for c in candidates[:n_predictions]]
-    return {e: event['expected_direction'] for e in selected}
+    candidates = sorted((e for e in all_entities if e != event['source_entity']),
+                        key=lambda e: ENTITY_MARKET_CAPS[e], reverse=True)
+    return {e: event['expected_direction'] for e in candidates[:n_predictions]}
 
 
-def evaluate_predictions(predictions, price_df, event):
+def evaluate_predictions(predictions, price_df, event, all_entities):
     """Evaluate predictions against actual price data.
 
     Returns: (true_positives, false_positives, false_negatives, total_relevant)
@@ -214,7 +127,7 @@ def evaluate_predictions(predictions, price_df, event):
 
     # Determine which entities were actually affected (ground truth)
     actual_affected = set()
-    for entity in price_df['entity_name'].unique():
+    for entity in all_entities - {event['source_entity']}:
         ret = compute_event_window_return(price_df, entity, event_date, window_days)
         if ret is not None:
             if expected_dir == 'positive' and ret > 0.5:
@@ -239,180 +152,184 @@ def compute_metrics(tp, fp, fn):
     return precision, recall, f1
 
 
+def format_metric(numerator_exists, value):
+    return f"{value:.1%}" if numerator_exists else "n/a"
+
+
+def metric_cells(counts):
+    precision, recall, f1 = compute_metrics(counts['tp'], counts['fp'], counts['fn'])
+    has_predictions = counts['tp'] + counts['fp'] > 0
+    has_relevant = counts['tp'] + counts['fn'] > 0
+    return {
+        'precision': precision if has_predictions else None,
+        'recall': recall if has_relevant else None,
+        'f1': f1 if has_predictions and has_relevant else None,
+    }
+
+
+def evaluate_random(event, price_df, all_entities, n_predictions, rngs):
+    """One evaluation per seeded draw."""
+    return [
+        evaluate_predictions(
+            get_random_predictions(event, all_entities, rng, n_predictions),
+            price_df, event, all_entities)
+        for rng in rngs
+    ]
+
+
 def main():
     """Main baseline comparison routine."""
     print("=" * 60)
     print("Kenya Economic Knowledge Graph - Baseline Comparison")
     print("=" * 60)
 
-    random.seed(42)
-
     G = load_seed_graph()
-    price_df = load_price_data()
+    price_df, synthetic_only = load_price_data()
+    all_entities = {e for e in price_df['entity_name'].unique() if is_priceable(G, e)}
+    print(f"Loaded {len(all_entities)} priceable entities with real price data; "
+          f"excluded {len(synthetic_only)} synthetic-only entities")
 
-    if price_df is None:
-        print("ERROR: No price data found")
-        return
-
-    all_entities = set(price_df['entity_name'].unique())
-    print(f"Loaded {len(all_entities)} entities with price data")
-
-    # Initialize results storage
-    results = {
-        'graph_propagation': {'tp': 0, 'fp': 0, 'fn': 0, 'total_relevant': 0},
-        'random': {'tp': 0, 'fp': 0, 'fn': 0, 'total_relevant': 0},
-        'sector': {'tp': 0, 'fp': 0, 'fn': 0, 'total_relevant': 0},
-        'market_cap': {'tp': 0, 'fp': 0, 'fn': 0, 'total_relevant': 0},
-    }
+    totals = {key: {'tp': 0, 'fp': 0, 'fn': 0} for key in ('graph_propagation', 'sector', 'market_cap')}
+    rngs = [random.Random(seed) for seed in range(RANDOM_DRAWS)]
+    random_totals = [{'tp': 0, 'fp': 0, 'fn': 0} for _ in rngs]
+    market_cap_missing = set()
+    per_event = []
 
     for event in HISTORICAL_EVENTS:
         print(f"\n--- {event['event_id']}: {event['name']} ---")
-
-        # Graph propagation
         graph_preds = get_graph_predictions(G, event, all_entities)
-        tp_g, fp_g, fn_g, rel = evaluate_predictions(graph_preds, price_df, event)
-        results['graph_propagation']['tp'] += tp_g
-        results['graph_propagation']['fp'] += fp_g
-        results['graph_propagation']['fn'] += fn_g
-        results['graph_propagation']['total_relevant'] += rel
-        print(f"  Graph: pred={len(graph_preds)}, tp={tp_g}, fp={fp_g}, fn={fn_g}, relevant={rel}")
+        size = len(graph_preds) or 5
+        rows = []
 
-        # Random baseline
-        random_preds = get_random_predictions(event, all_entities, n_predictions=len(graph_preds) if len(graph_preds) > 0 else 5)
-        tp_r, fp_r, fn_r, rel_r = evaluate_predictions(random_preds, price_df, event)
-        results['random']['tp'] += tp_r
-        results['random']['fp'] += fp_r
-        results['random']['fn'] += fn_r
-        results['random']['total_relevant'] += rel_r
-        print(f"  Random: pred={len(random_preds)}, tp={tp_r}, fp={fp_r}, fn={fn_r}, relevant={rel_r}")
+        def record(key, label, predictions):
+            tp, fp, fn, relevant = evaluate_predictions(predictions, price_df, event, all_entities)
+            for name, value in (('tp', tp), ('fp', fp), ('fn', fn)):
+                totals[key][name] += value
+            rows.append((label, str(len(predictions)), str(tp), str(fp), str(fn), str(relevant)))
+            print(f"  {label}: pred={len(predictions)}, tp={tp}, fp={fp}, fn={fn}, relevant={relevant}")
 
-        # Sector baseline
-        sector_preds = get_sector_predictions(G, event, all_entities)
-        tp_s, fp_s, fn_s, rel_s = evaluate_predictions(sector_preds, price_df, event)
-        results['sector']['tp'] += tp_s
-        results['sector']['fp'] += fp_s
-        results['sector']['fn'] += fn_s
-        results['sector']['total_relevant'] += rel_s
-        print(f"  Sector: pred={len(sector_preds)}, tp={tp_s}, fp={fp_s}, fn={fn_s}, relevant={rel_s}")
+        record('graph_propagation', 'Graph Propagation', graph_preds)
 
-        # Market-cap baseline
-        mcap_preds = get_market_cap_predictions(event, all_entities, n_predictions=len(graph_preds) if len(graph_preds) > 0 else 5)
-        tp_m, fp_m, fn_m, rel_m = evaluate_predictions(mcap_preds, price_df, event)
-        results['market_cap']['tp'] += tp_m
-        results['market_cap']['fp'] += fp_m
-        results['market_cap']['fn'] += fn_m
-        results['market_cap']['total_relevant'] += rel_m
-        print(f"  MarketCap: pred={len(mcap_preds)}, tp={tp_m}, fp={fp_m}, fn={fn_m}, relevant={rel_m}")
+        draws = evaluate_random(event, price_df, all_entities, size, rngs)
+        for total, (tp, fp, fn, _) in zip(random_totals, draws):
+            total['tp'] += tp
+            total['fp'] += fp
+            total['fn'] += fn
+        means = [statistics.mean(d[i] for d in draws) for i in range(4)]
+        predicted = min(size, len(all_entities - {event['source_entity']}))
+        rows.append(('Random (mean)', str(predicted), *(f"{v:.2f}" for v in means[:3]), f"{means[3]:.0f}"))
 
-    # Compute aggregate metrics
-    print(f"\n{'='*60}")
-    print("Aggregate Results")
-    print(f"{'='*60}")
+        record('sector', 'Sector-Based', get_sector_predictions(G, event, all_entities))
 
-    report_lines = []
-    report_lines.append("# Kenya Economic Knowledge Graph — Baseline Comparison")
-    report_lines.append(f"")
-    report_lines.append(f"*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}*")
-    report_lines.append(f"")
-    report_lines.append(f"## Summary")
-    report_lines.append(f"")
-    report_lines.append(f"Compares graph-propagation predictions against three baselines across "
-                        f"{len(HISTORICAL_EVENTS)} historical events.")
-    report_lines.append(f"")
-    report_lines.append(f"| Approach | Precision | Recall | F1-Score | TP | FP | FN |")
-    report_lines.append(f"|----------|-----------|--------|----------|----|----|----|")
+        missing = missing_market_caps(event, all_entities)
+        if missing:
+            market_cap_missing.update(missing)
+        else:
+            record('market_cap', 'Market-Cap', get_market_cap_predictions(event, all_entities, size))
 
-    approach_names = {
-        'graph_propagation': 'Graph Propagation',
-        'random': 'Random Baseline',
-        'sector': 'Sector-Based',
-        'market_cap': 'Market-Cap Baseline',
-    }
+        per_event.append((event, rows))
 
-    for key, label in approach_names.items():
-        r = results[key]
-        precision, recall, f1 = compute_metrics(r['tp'], r['fp'], r['fn'])
-        report_lines.append(
-            f"| {label} | {precision:.1%} | {recall:.1%} | {f1:.1%} | "
-            f"{r['tp']} | {r['fp']} | {r['fn']} |"
-        )
-        print(f"{label}: P={precision:.1%} R={recall:.1%} F1={f1:.1%} "
-              f"(TP={r['tp']} FP={r['fp']} FN={r['fn']})")
+    summary = {}
+    for key, label in (('graph_propagation', 'Graph Propagation'), ('sector', 'Sector-Based'),
+                       ('market_cap', 'Market-Cap Baseline')):
+        if key == 'market_cap' and market_cap_missing:
+            continue
+        summary[label] = {**metric_cells(totals[key]), **totals[key]}
 
-    # Per-event analysis
-    report_lines.append(f"")
-    report_lines.append(f"## Per-Event Analysis")
-    report_lines.append(f"")
+    draw_cells = [metric_cells(total) for total in random_totals]
+    random_summary = {}
+    for metric in ('precision', 'recall', 'f1'):
+        values = [c[metric] for c in draw_cells if c[metric] is not None]
+        random_summary[metric] = statistics.mean(values) if values else None
+        random_summary[f'{metric}_std'] = statistics.pstdev(values) if values else None
+    for name in ('tp', 'fp', 'fn'):
+        random_summary[name] = statistics.mean(total[name] for total in random_totals)
+    summary['Random Baseline'] = random_summary
 
-    for event in HISTORICAL_EVENTS:
-        report_lines.append(f"### {event['event_id']}: {event['name']}")
-        report_lines.append(f"")
-        report_lines.append(f"- **Date**: {event['date']}")
-        report_lines.append(f"- **Source Entity**: {event['source_entity']}")
-        report_lines.append(f"- **Expected Direction**: {event['expected_direction']}")
-        report_lines.append(f"")
-        report_lines.append(f"| Approach | Predicted | TP | FP | FN | Relevant |")
-        report_lines.append(f"|----------|-----------|----|----|----|----------|")
+    notes = []
+    if not all_entities:
+        notes.append("No entity has real price data, so nothing was evaluated.")
+    if market_cap_missing:
+        notes.append("Market-cap baseline not computed: no market cap value for "
+                     f"{', '.join(sorted(market_cap_missing))}.")
 
-        graph_preds = get_graph_predictions(G, event, all_entities)
-        tp_g, fp_g, fn_g, rel_g = evaluate_predictions(graph_preds, price_df, event)
-        report_lines.append(f"| Graph Propagation | {len(graph_preds)} | {tp_g} | {fp_g} | {fn_g} | {rel_g} |")
-
-        random_preds = get_random_predictions(event, all_entities, n_predictions=len(graph_preds) if len(graph_preds) > 0 else 5)
-        tp_r, fp_r, fn_r, rel_r = evaluate_predictions(random_preds, price_df, event)
-        report_lines.append(f"| Random | {len(random_preds)} | {tp_r} | {fp_r} | {fn_r} | {rel_r} |")
-
-        sector_preds = get_sector_predictions(G, event, all_entities)
-        tp_s, fp_s, fn_s, rel_s = evaluate_predictions(sector_preds, price_df, event)
-        report_lines.append(f"| Sector-Based | {len(sector_preds)} | {tp_s} | {fp_s} | {fn_s} | {rel_s} |")
-
-        mcap_preds = get_market_cap_predictions(event, all_entities, n_predictions=len(graph_preds) if len(graph_preds) > 0 else 5)
-        tp_m, fp_m, fn_m, rel_m = evaluate_predictions(mcap_preds, price_df, event)
-        report_lines.append(f"| Market-Cap | {len(mcap_preds)} | {tp_m} | {fp_m} | {fn_m} | {rel_m} |")
-        report_lines.append(f"")
-
-    # Methodology
-    report_lines.append(f"## Methodology")
-    report_lines.append(f"")
-    report_lines.append(f"### Graph Propagation")
-    report_lines.append(f"- BFS traversal from the event's source entity through the seed knowledge graph")
-    report_lines.append(f"- Configurable depth (1-2 hops)")
-    report_lines.append(f"- Edge weights derived from relationship type multipliers")
-    report_lines.append(f"")
-    report_lines.append(f"### Random Baseline")
-    report_lines.append(f"- Randomly selects the same number of entities as graph propagation")
-    report_lines.append(f"- Seeded with 42 for reproducibility")
-    report_lines.append(f"")
-    report_lines.append(f"### Sector-Based Baseline")
-    report_lines.append(f"- Selects all entities in the same sector(s) as the event")
-    report_lines.append(f"- Uses the 'sector' attribute from the knowledge graph")
-    report_lines.append(f"")
-    report_lines.append(f"### Market-Cap Baseline")
-    report_lines.append(f"- Selects the largest entities by approximate market capitalization")
-    report_lines.append(f"- Same number of entities as graph propagation")
-    report_lines.append(f"")
-    report_lines.append(f"### Evaluation Metrics")
-    report_lines.append(f"- **Precision**: TP / (TP + FP) - proportion of predicted entities that were actually affected")
-    report_lines.append(f"- **Recall**: TP / (TP + FN) - proportion of actually affected entities that were predicted")
-    report_lines.append(f"- **F1-Score**: Harmonic mean of precision and recall")
-    report_lines.append(f"- An entity is 'actually affected' if its post-event return exceeds 0.5% (absolute) in the expected direction")
-    report_lines.append(f"")
-    report_lines.append(f"## Limitations")
-    report_lines.append(f"")
-    report_lines.append(f"- **Synthetic price data**: Most NSE tickers are unavailable on Yahoo Finance post-2024, so synthetic data is used")
-    report_lines.append(f"- **Small graph**: 20 nodes and 21 edges limit the propagation depth")
-    report_lines.append(f"- **Simplified relationships**: Real economic relationships are more nuanced")
-    report_lines.append(f"- **Market cap approximations**: Approximate values, not exact")
-    report_lines.append(f"- **Random seed**: Single random baseline run may not be representative")
-    report_lines.append(f"")
-    report_lines.append(f"---")
-    report_lines.append(f"*Report generated by Kenya Economic Knowledge Graph Baseline Comparison*")
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    json_path = os.path.join(RESULTS_DIR, 'baseline_comparison.json')
+    with open(json_path, 'w', encoding='utf-8') as f:
+        json.dump({
+            'priced_entities': sorted(all_entities),
+            'excluded_synthetic_only': sorted(synthetic_only),
+            'notes': notes,
+            'approaches': summary,
+        }, f, indent=2)
 
     report_path = os.path.join(RESULTS_DIR, 'baseline_comparison.md')
-    with open(report_path, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(report_lines))
-    print(f"\nSaved baseline comparison report to {report_path}")
+    write_report(report_path, summary, per_event, notes, G, all_entities, synthetic_only)
+    print(f"\nSaved baseline comparison to {report_path} and {json_path}")
     print(f"{'='*60}")
+
+
+def write_report(path, summary, per_event, notes, G, all_entities, synthetic_only):
+    lines = [
+        "# Kenya Economic Knowledge Graph — Baseline Comparison",
+        "",
+        f"*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M')}*",
+        "",
+        "## Summary",
+        "",
+        f"Compares graph-propagation predictions against baselines across "
+        f"{len(HISTORICAL_EVENTS)} historical events.",
+        "",
+        f"Entities with real price data: {len(all_entities)}. "
+        f"Excluded synthetic-only entities: {len(synthetic_only)}.",
+        "",
+        "| Approach | Precision | Recall | F1-Score | TP | FP | FN |",
+        "|----------|-----------|--------|----------|----|----|----|",
+    ]
+    for label, row in summary.items():
+        cells = [format_metric(row[m] is not None, row[m]) for m in ('precision', 'recall', 'f1')]
+        counts = [f"{row[n]:g}" for n in ('tp', 'fp', 'fn')]
+        lines.append(f"| {label} | {' | '.join(cells + counts)} |")
+
+    spread = summary['Random Baseline']
+    if spread['f1_std'] is not None:
+        lines += ["", f"Random baseline F1 standard deviation over {RANDOM_DRAWS} draws: {spread['f1_std']:.1%}."]
+    if notes:
+        lines += [""] + [f"- {note}" for note in notes]
+
+    lines += ["", "## Per-Event Analysis", ""]
+    for event, rows in per_event:
+        lines += [
+            f"### {event['event_id']}: {event['name']}",
+            "",
+            f"- **Date**: {event['date']}",
+            f"- **Source Entity**: {event['source_entity']}",
+            f"- **Expected Direction**: {event['expected_direction']}",
+            "",
+            "| Approach | Predicted | TP | FP | FN | Relevant |",
+            "|----------|-----------|----|----|----|----------|",
+        ]
+        lines += [f"| {' | '.join(row)} |" for row in rows]
+        lines.append("")
+
+    lines += [
+        "## Methodology",
+        "",
+        "- Graph propagation uses the same function, depth and confidence threshold as the backtest.",
+        f"- Random baseline averages {RANDOM_DRAWS} seeded draws of the same size as the graph "
+        "prediction (5 when the graph predicts nothing).",
+        "- Sector baseline selects all entities in the event's affected sectors.",
+        "- An entity is affected if its post-event return exceeds 0.5% in the expected direction.",
+        "- The event source, regulators, agencies, cooperatives and products are not scored.",
+        "",
+        "## Limitations",
+        "",
+        "- Synthetic prices are excluded, so entities without real price history are not scored.",
+        f"- The graph has {G.number_of_nodes()} nodes and {G.number_of_edges()} edges.",
+        "- Market cap values are undated approximations.",
+    ]
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
 
 
 if __name__ == '__main__':

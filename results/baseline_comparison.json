@@ -1,0 +1,60 @@
+{
+  "priced_entities": [
+    "British_American_Tobacco_LSE",
+    "Diageo_LSE",
+    "Standard_Chartered_UK",
+    "Vodafone_LSE"
+  ],
+  "excluded_synthetic_only": [
+    "Absa_Kenya",
+    "Airtel_Kenya",
+    "BAT_Kenya",
+    "CBK",
+    "Cooperative_Bank",
+    "EABL",
+    "Energy_Regulatory_Commission",
+    "Equity_Bank",
+    "Farmers",
+    "KCB",
+    "KenGen",
+    "Kenya_Power",
+    "M-Pesa",
+    "NCBA",
+    "NCPB",
+    "Safaricom",
+    "Telkom_Kenya",
+    "Yara_East_Africa"
+  ],
+  "notes": [
+    "Market-cap baseline not computed: no market cap value for Diageo_LSE, Vodafone_LSE."
+  ],
+  "approaches": {
+    "Graph Propagation": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7
+    },
+    "Sector-Based": {
+      "precision": 0.35714285714285715,
+      "recall": 0.7142857142857143,
+      "f1": 0.4761904761904762,
+      "tp": 5,
+      "fp": 9,
+      "fn": 2
+    },
+    "Random Baseline": {
+      "precision": 0.35,
+      "precision_std": 0.0,
+      "recall": 1.0,
+      "recall_std": 0.0,
+      "f1": 0.5185185185185185,
+      "f1_std": 0.0,
+      "tp": 7,
+      "fp": 13,
+      "fn": 0
+    }
+  }
+}

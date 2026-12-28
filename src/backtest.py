@@ -11,180 +11,25 @@ Outputs: results/backtest_report.md, results/backtest_results.csv
 """
 
 import os
-import json
-import csv
 import warnings
-from datetime import datetime, timedelta
+from datetime import datetime
 
-import networkx as nx
-import numpy as np
 import pandas as pd
+
+from propagation import (
+    HISTORICAL_EVENTS, RELATIONSHIP_MULTIPLIERS, RESULTS_DIR,
+    bfs_propagate, is_priceable, load_price_data, load_seed_graph,
+)
 
 warnings.filterwarnings('ignore')
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
-RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
-
-# Relationship type multipliers for propagation scoring
-RELATIONSHIP_MULTIPLIERS = {
-    'supplier/customer': 0.85,
-    'parent/subsidiary': 0.90,
-    'competitor': 0.70,
-    'partner': 0.60,
-    'regulator/regulated': 0.75,
-    'investor/investee': 0.65,
-    'distributor': 0.80,
-    'default': 0.50,
-}
-
-# Historical events that actually happened in Kenya
-HISTORICAL_EVENTS = [
-    {
-        "event_id": "EVT-HIST-001",
-        "name": "CBK Rate Hike 2023",
-        "date": "2023-03-29",
-        "description": "Central Bank of Kenya raised base lending rate by 75bps to 9.50% to combat inflation",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking"],
-        "expected_direction": "negative",  # rate hikes typically hurt bank stocks short-term
-        "window_days": 5,
-        "max_depth": 2,
-        "confidence_threshold": 0.5,
-    },
-    {
-        "event_id": "EVT-HIST-002",
-        "name": "Kenya 2022 General Election",
-        "date": "2022-08-09",
-        "description": "Kenya held general elections; market uncertainty typically spikes before and rallies after",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking", "telecom", "energy", "consumer_goods"],
-        "expected_direction": "negative",  # pre-election uncertainty
-        "window_days": 5,
-        "max_depth": 1,
-        "confidence_threshold": 0.4,
-    },
-    {
-        "event_id": "EVT-HIST-003",
-        "name": "COVID-19 First Lockdown",
-        "date": "2020-03-15",
-        "description": "Kenya confirmed first COVID-19 case and implemented lockdown measures",
-        "source_entity": "CBK",
-        "affected_sectors": ["banking", "telecom", "energy", "consumer_goods", "agriculture"],
-        "expected_direction": "negative",
-        "window_days": 5,
-        "max_depth": 2,
-        "confidence_threshold": 0.3,
-    },
-    {
-        "event_id": "EVT-HIST-004",
-        "name": "Fuel Price Spike 2023",
-        "date": "2023-09-14",
-        "description": "Energy Regulatory Commission announced 16% fuel price increase due to global oil prices and FX pressure",
-        "source_entity": "Energy_Regulatory_Commission",
-        "affected_sectors": ["energy", "telecom", "consumer_goods", "agriculture"],
-        "expected_direction": "negative",
-        "window_days": 5,
-        "max_depth": 2,
-        "confidence_threshold": 0.5,
-    },
-    {
-        "event_id": "EVT-HIST-005",
-        "name": "Safaricom M-Pesa Expansion 2024",
-        "date": "2024-07-01",
-        "description": "Safaricom announced major M-Pesa expansion into Ethiopia and new mobile lending products",
-        "source_entity": "Safaricom",
-        "affected_sectors": ["telecom", "fintech", "banking"],
-        "expected_direction": "positive",
-        "window_days": 5,
-        "max_depth": 2,
-        "confidence_threshold": 0.4,
-    },
+CSV_COLUMNS = [
+    'event_id', 'event_name', 'entity', 'propagation_score', 'depth', 'path',
+    'expected_direction', 'direction_match', 'post_event_return',
+    'pre_event_return', 'event_window_return', 'event_volatility',
+    'pre_close', 'post_close', 'data_points_pre', 'data_points_post',
+    'event_date'
 ]
-
-
-def load_seed_graph():
-    """Load the seed graph from JSON."""
-    json_path = os.path.join(DATA_DIR, 'seed_graph.json')
-    with open(json_path, 'r', encoding='utf-8') as f:
-        data = json.load(f)
-
-    G = nx.DiGraph()
-    for node in data['nodes']:
-        attrs = {k: v for k, v in node.items() if k != 'id'}
-        G.add_node(node['id'], **attrs)
-
-    for edge in data['edges']:
-        attrs = {k: v for k, v in edge.items() if k not in ('source', 'target')}
-        G.add_edge(edge['source'], edge['target'], **attrs)
-
-    print(f"Loaded seed graph: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
-    return G
-
-
-def load_price_data():
-    """Load price data from parquet file."""
-    parquet_path = os.path.join(DATA_DIR, 'price_data.parquet')
-    if not os.path.exists(parquet_path):
-        print(f"ERROR: Price data not found at {parquet_path}")
-        return None
-    df = pd.read_parquet(parquet_path)
-    print(f"Loaded price data: {len(df)} rows, {df['entity_name'].nunique()} entities")
-    return df
-
-
-def get_propagation_multiplier(relationship_type):
-    """Get the propagation multiplier for a relationship type."""
-    return RELATIONSHIP_MULTIPLIERS.get(relationship_type, RELATIONSHIP_MULTIPLIERS['default'])
-
-
-def bfs_propagate(G, source_entity, max_depth=2, confidence_threshold=0.0):
-    """BFS/DFS propagation from source entity through the graph.
-
-    Returns list of (entity, depth, score, path) tuples.
-    """
-    visited = {source_entity: (0, 1.0, [source_entity])}
-    queue = [(source_entity, 0, 1.0, [source_entity])]
-
-    while queue:
-        current, depth, score, path = queue.pop(0)
-
-        if depth >= max_depth:
-            continue
-
-        for neighbor in G.neighbors(current):
-            edge_data = G.get_edge_data(current, neighbor)
-            if edge_data is None:
-                continue
-
-            rel_type = edge_data.get('relationship_type', 'default')
-            multiplier = get_propagation_multiplier(rel_type)
-            new_score = score * multiplier
-
-            if new_score < confidence_threshold:
-                continue
-
-            new_path = path + [neighbor]
-            new_depth = depth + 1
-
-            if neighbor not in visited or visited[neighbor][1] < new_score:
-                visited[neighbor] = (new_depth, new_score, new_path)
-                queue.append((neighbor, new_depth, new_score, new_path))
-
-    # Remove the source entity from results
-    results = []
-    for entity, (depth, score, path) in visited.items():
-        if entity != source_entity:
-            results.append({
-                'entity': entity,
-                'depth': depth,
-                'propagation_score': round(score, 4),
-                'path': ' -> '.join(path),
-            })
-
-    # Sort by propagation score descending
-    results.sort(key=lambda x: x['propagation_score'], reverse=True)
-    return results
 
 
 def compute_event_window_returns(price_df, entity_name, event_date, window_days=5):
@@ -268,13 +113,13 @@ def main():
 
     # Load graph and price data
     G = load_seed_graph()
-    price_df = load_price_data()
-
-    if price_df is None:
-        print("ERROR: Cannot run backtest without price data")
-        return
+    print(f"Loaded seed graph: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
+    price_df, synthetic_only = load_price_data()
+    print(f"Loaded real price data: {len(price_df)} rows, {price_df['entity_name'].nunique()} entities")
 
     all_results = []
+    excluded_pairs = 0
+    unpredicted_events = []
 
     for event in HISTORICAL_EVENTS:
         print(f"\n--- {event['event_id']}: {event['name']} ---")
@@ -284,14 +129,20 @@ def main():
 
         # Step 1: BFS propagation from source entity
         propagated = bfs_propagate(
-            G, event['source_entity'],
+            G, event['source_entity'], event['date'],
             max_depth=event['max_depth'],
             confidence_threshold=event['confidence_threshold']
         )
 
+        propagated = [p for p in propagated if is_priceable(G, p['entity'])]
         if not propagated:
-            print(f"  No propagated entities found (below threshold)")
+            print("  No priceable entities reached")
+            unpredicted_events.append(f"{event['event_id']}: {event['name']}")
             continue
+
+        excluded = sum(p['entity'] in synthetic_only for p in propagated)
+        excluded_pairs += excluded
+        print(f"  Excluded synthetic-only pairs: {excluded}")
 
         print(f"  Propagated entities ({len(propagated)}):")
         for p in propagated:
@@ -323,7 +174,7 @@ def main():
             matches = df_event['direction_match'].sum()
             total = len(df_event)
             print(f"  Direction matches: {matches}/{total} "
-                  f"({matches/total*100:.1f}% if total > 0 else 'N/A')")
+                  f"({matches / total:.1%})")
 
             # Show top 3 by propagation score
             print(f"  Top matches (by propagation score):")
@@ -337,32 +188,17 @@ def main():
         else:
             print(f"  No price data available for propagated entities")
 
-    # Save results
-    if all_results:
-        results_df = pd.DataFrame(all_results)
+    results_df = pd.DataFrame(all_results, columns=CSV_COLUMNS)
+    csv_path = os.path.join(RESULTS_DIR, 'backtest_results.csv')
+    results_df.to_csv(csv_path, index=False)
+    print(f"\nSaved backtest results CSV to {csv_path}")
 
-        # Save CSV
-        csv_path = os.path.join(RESULTS_DIR, 'backtest_results.csv')
-        csv_columns = [
-            'event_id', 'event_name', 'entity', 'propagation_score', 'depth', 'path',
-            'expected_direction', 'direction_match', 'post_event_return',
-            'pre_event_return', 'event_window_return', 'event_volatility',
-            'pre_close', 'post_close', 'data_points_pre', 'data_points_post',
-            'event_date'
-        ]
-        results_df.to_csv(csv_path, index=False, columns=[c for c in csv_columns if c in results_df.columns])
-        print(f"\nSaved backtest results CSV to {csv_path}")
-
-        # Generate markdown report
-        report_path = generate_report(results_df, G)
-        print(f"Saved backtest report to {report_path}")
-    else:
-        print("\nNo backtest results to report")
-
+    report_path = generate_report(results_df, G, excluded_pairs, unpredicted_events)
+    print(f"Saved backtest report to {report_path}")
     print(f"\n{'='*60}")
 
 
-def generate_report(results_df, G):
+def generate_report(results_df, G, excluded_pairs, unpredicted_events):
     """Generate a comprehensive markdown backtest report."""
     report_path = os.path.join(RESULTS_DIR, 'backtest_report.md')
 
@@ -384,12 +220,19 @@ def generate_report(results_df, G):
     lines.append(f"| Events tested | {total_events} |")
     lines.append(f"| Total entity-event pairs | {total_entities_tested} |")
     lines.append(f"| Direction matches | {total_matches} |")
-    lines.append(f"| Direction accuracy | {accuracy:.1f}% |")
+    accuracy_text = f"{accuracy:.1f}%" if total_entities_tested else "not measurable"
+    lines.append(f"| Direction accuracy | {accuracy_text} |")
+    lines.append(f"| Pairs excluded (synthetic prices only) | {excluded_pairs} |")
     lines.append(f"| Graph nodes | {G.number_of_nodes()} |")
     lines.append(f"| Graph edges | {G.number_of_edges()} |")
     lines.append(f"")
 
-    # Per-event breakdown
+    if unpredicted_events:
+        lines.append("## Events With No Predictions")
+        lines.append("")
+        lines.extend(f"- {name}" for name in unpredicted_events)
+        lines.append("")
+
     lines.append(f"## Per-Event Breakdown")
     lines.append(f"")
 
@@ -463,28 +306,23 @@ def generate_report(results_df, G):
     lines.append(f"1. **Propagation**: BFS traversal from the event's source entity through the knowledge graph, ")
     lines.append(f"   with propagation scores computed as the product of edge weights. ")
     lines.append(f"   Deeper paths (2+ hops) have lower scores.")
-    lines.append(f"2. **Relationship multipliers**: ")
-    lines.append(f"   - supplier/customer: 0.85")
-    lines.append(f"   - parent/subsidiary: 0.90")
-    lines.append(f"   - competitor: 0.70")
-    lines.append(f"   - partner: 0.60")
-    lines.append(f"   - regulator/regulated: 0.75")
-    lines.append(f"   - investor/investee: 0.65")
-    lines.append(f"   - distributor: 0.80")
-    lines.append(f"3. **Event window**: ±{results_df['data_points_pre'].max()} trading days around the event date.")
+    lines.append("2. **Relationship multipliers**: ")
+    for name, multiplier in RELATIONSHIP_MULTIPLIERS.items():
+        lines.append(f"   - {name}: {multiplier:.2f}")
+    lines.append(f"3. **Event window**: ±{HISTORICAL_EVENTS[0]['window_days']} trading days around the event date.")
     lines.append(f"4. **Direction match**: Post-event return > 0.5% for positive events, ")
     lines.append(f"   < -0.5% for negative events.")
-    lines.append(f"5. **No look-ahead**: All edge date_confirmed values are verified to predate the event.")
+    lines.append(f"5. **No look-ahead**: Edges with date_confirmed on or after the event date are not traversed.")
     lines.append(f"")
 
     # Limitations
     lines.append(f"## Limitations")
     lines.append(f"")
-    lines.append(f"- **Synthetic price data**: Most NSE tickers are unavailable on Yahoo Finance post-2024, ")
-    lines.append(f"  so synthetic data is used for non-LSE entities. This reduces the reliability of return calculations.")
-    lines.append(f"- **Small graph**: 20 nodes and 21 edges limit the propagation depth and breadth.")
+    lines.append("- **Missing price history**: Synthetic prices are excluded. Entities without real "
+                 "price data are not scored.")
+    lines.append(f"- **Small graph**: {G.number_of_nodes()} nodes and {G.number_of_edges()} edges "
+                 "limit the propagation depth and breadth.")
     lines.append(f"- **Simplified relationships**: Real economic relationships are more nuanced than single-type edges.")
-    lines.append(f"- **No look-ahead bias**: Some edges may have been added after the event date, which is checked.")
     lines.append(f"")
     lines.append(f"---")
     lines.append(f"*Report generated by Kenya Economic Knowledge Graph Backtest Engine*")

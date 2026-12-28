@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
-  <meta lastmodifieddate="2026-07-17">
-    <creator>NetworkX 3.2.1</creator>
+  <meta lastmodifieddate="2026-12-28">
+    <creator>NetworkX 3.6.1</creator>
   </meta>
   <graph defaultedgetype="directed" mode="static" name="">
     <attributes mode="static" class="edge">
@@ -173,7 +173,7 @@
           <attvalue for="0" value="company" />
           <attvalue for="1" value="banking" />
           <attvalue for="2" value="STAN.L" />
-          <attvalue for="3" value="Standard Chartered plc (LSE), major investor in Absa Kenya legacy" />
+          <attvalue for="3" value="Standard Chartered plc (LSE), UK-listed banking group" />
         </attvalues>
       </node>
       <node id="Diageo_LSE" label="Diageo_LSE">
@@ -271,84 +271,77 @@
           <attvalue for="6" value="2022-06-01" />
         </attvalues>
       </edge>
-      <edge source="Kenya_Power" target="Energy_Regulatory_Commission" id="11">
-        <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
-          <attvalue for="6" value="2019-12-01" />
-        </attvalues>
-      </edge>
-      <edge source="NCPB" target="Farmers" id="12">
+      <edge source="NCPB" target="Farmers" id="11">
         <attvalues>
           <attvalue for="4" value="distributor" />
           <attvalue for="5" value="NCPB mandate — strategic grain reserve and fertilizer subsidy distribution" />
           <attvalue for="6" value="1985-01-01" />
         </attvalues>
       </edge>
-      <edge source="Yara_East_Africa" target="Farmers" id="13">
+      <edge source="Yara_East_Africa" target="Farmers" id="12">
         <attvalues>
           <attvalue for="4" value="supplier/customer" />
           <attvalue for="5" value="Yara East Africa corporate website — fertilizer supply to Kenyan farmers" />
           <attvalue for="6" value="2015-01-01" />
         </attvalues>
       </edge>
-      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="14">
+      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="13">
         <attvalues>
           <attvalue for="4" value="parent/subsidiary" />
           <attvalue for="5" value="BAT plc annual report — BAT Kenya is a subsidiary of British American Tobacco plc" />
           <attvalue for="6" value="2000-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="KCB" id="15">
+      <edge source="CBK" target="KCB" id="14">
         <attvalues>
           <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Equity_Bank" id="16">
+      <edge source="CBK" target="Equity_Bank" id="15">
         <attvalues>
           <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Absa_Kenya" id="17">
+      <edge source="CBK" target="Absa_Kenya" id="16">
         <attvalues>
           <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Cooperative_Bank" id="18">
+      <edge source="CBK" target="Cooperative_Bank" id="17">
         <attvalues>
           <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="NCBA" id="19">
+      <edge source="CBK" target="NCBA" id="18">
         <attvalues>
           <attvalue for="4" value="regulator/regulated" />
           <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
           <attvalue for="6" value="1966-01-01" />
         </attvalues>
       </edge>
-      <edge source="Standard_Chartered_UK" target="Absa_Kenya" id="20">
+      <edge source="Energy_Regulatory_Commission" target="Kenya_Power" id="19">
         <attvalues>
-          <attvalue for="4" value="investor/investee" />
-          <attvalue for="5" value="Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links." />
-          <attvalue for="6" value="2000-01-01" />
+          <attvalue for="4" value="regulator/regulated" />
+          <attvalue for="5" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
+          <attvalue for="6" value="2019-12-01" />
         </attvalues>
       </edge>
-      <edge source="Diageo_LSE" target="EABL" id="21">
+      <edge source="Diageo_LSE" target="EABL" id="20">
         <attvalues>
           <attvalue for="4" value="parent/subsidiary" />
           <attvalue for="5" value="Diageo plc annual report — Diageo holds 50.03% stake in EABL" />
           <attvalue for="6" value="2000-01-01" />
         </attvalues>
       </edge>
-      <edge source="Vodafone_LSE" target="Safaricom" id="22">
+      <edge source="Vodafone_LSE" target="Safaricom" id="21">
         <attvalues>
           <attvalue for="4" value="investor/investee" />
           <attvalue for="5" value="Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017" />

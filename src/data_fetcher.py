@@ -1,15 +1,12 @@
 """
 Price Data Fetcher for Kenyan Economic Knowledge Graph.
 
-Three-tier data fetching strategy:
-  Tier 1: yfinance — works for LSE (.L) tickers and US ETFs
-  Tier 2: afx.kwayisi.org scraper — near-real-time NSE prices during trading hours
-  Tier 3: Stooq CSV — historical data fallback for global tickers
-  Fallback: Synthetic data — only if all real sources fail
+Data sources, tried in order:
+  yfinance, the afx.kwayisi.org historical scraper, then Stooq CSV.
+  Synthetic data is generated when all of them fail; it is for demonstration
+  only and is excluded from evaluation.
 
-Also fetches:
-  - World Bank API: Kenya macro indicators (GDP growth, inflation, etc.)
-  - CBK reference rates (from centralbank.go.ke)
+Also fetches Kenya macro indicators from the World Bank API.
 
 Outputs: data/price_data.parquet, data/sparse_nodes.json, data/macro_data.json
 """
@@ -17,9 +14,11 @@ Outputs: data/price_data.parquet, data/sparse_nodes.json, data/macro_data.json
 import os
 import io
 import json
+import sys
 import time
 import warnings
-from datetime import datetime, timedelta
+import zlib
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -31,6 +30,9 @@ warnings.filterwarnings('ignore', category=FutureWarning)
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
 CACHE_DIR = os.path.join(DATA_DIR, 'price_cache')
+CACHE_MAX_AGE_SECONDS = 86400
+# Fixed so that demonstration series do not change length from day to day.
+SYNTHETIC_END_DATE = '2024-12-31'
 
 # ── Entity definitions ─────────────────────────────────────────────────────
 # ticker_yf: yfinance ticker (None if not available)
@@ -148,22 +150,28 @@ def make_tz_naive(df):
     return df
 
 
+def read_fresh_cache(path):
+    """Return the cached frame if it exists and is recent, else None."""
+    if not os.path.exists(path):
+        return None
+    try:
+        if time.time() - os.path.getmtime(path) >= CACHE_MAX_AGE_SECONDS:
+            return None
+        return pd.read_parquet(path)
+    except (OSError, ValueError, ImportError) as e:
+        print(f"  [CACHE ERROR] {path}: {type(e).__name__}: {e}")
+        return None
+
+
 def fetch_yfinance_data(ticker, name, start_date='2020-01-01'):
     """Fetch price data from yfinance for a single ticker with caching."""
     import yfinance as yf
     cache_path = os.path.join(CACHE_DIR, f'{ticker.replace(".", "_")}.parquet')
 
-    if os.path.exists(cache_path):
-        try:
-            df = pd.read_parquet(cache_path)
-            df = make_tz_naive(df)
-            # Only use cache if it's less than 1 day old
-            cache_age = time.time() - os.path.getmtime(cache_path)
-            if cache_age < 86400:  # 24 hours
-                print(f"  [CACHED] {name} ({ticker}): {len(df)} rows")
-                return df
-        except Exception:
-            pass
+    df = read_fresh_cache(cache_path)
+    if df is not None:
+        print(f"  [CACHED] {name} ({ticker}): {len(df)} rows")
+        return make_tz_naive(df)
 
     try:
         stock = yf.Ticker(ticker)
@@ -187,80 +195,6 @@ def fetch_yfinance_data(ticker, name, start_date='2020-01-01'):
         return None
 
 
-# ── Tier 2: afx.kwayisi.org NSE Scraper ────────────────────────────────────
-
-def scrape_nse_live(nse_symbol, name):
-    """Scrape near-real-time NSE price from afx.kwayisi.org.
-
-    Returns a single-row DataFrame with the latest available price,
-    or None if scraping fails.
-    """
-    url = f"https://afx.kwayisi.org/nse/"
-    cache_path = os.path.join(CACHE_DIR, f'nse_live_{nse_symbol}.json')
-
-    try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) '
-                          'AppleWebKit/537.36 (KHTML, like Gecko) '
-                          'Chrome/120.0.0.0 Safari/537.36'
-        }
-        resp = requests.get(url, headers=headers, timeout=15)
-        resp.raise_for_status()
-
-        soup = BeautifulSoup(resp.text, 'html.parser')
-
-        # Parse the main price table
-        tables = soup.find_all('table')
-        for table in tables:
-            rows = table.find_all('tr')
-            for row in rows:
-                cells = row.find_all('td')
-                if len(cells) >= 4:
-                    # Check if this row matches our symbol
-                    symbol_cell = cells[0].get_text(strip=True)
-                    if nse_symbol.upper() in symbol_cell.upper():
-                        try:
-                            price = float(cells[1].get_text(strip=True)
-                                          .replace(',', ''))
-                            change = cells[2].get_text(strip=True)
-                            volume_text = cells[3].get_text(strip=True)\
-                                .replace(',', '')
-                            volume = int(volume_text) if volume_text else 0
-
-                            data = {
-                                'symbol': nse_symbol,
-                                'price': price,
-                                'change': change,
-                                'volume': volume,
-                                'scraped_at': datetime.now().isoformat(),
-                            }
-
-                            # Cache the scrape result
-                            os.makedirs(CACHE_DIR, exist_ok=True)
-                            with open(cache_path, 'w') as f:
-                                json.dump(data, f)
-
-                            print(f"  [NSE SCRAPE] {name} ({nse_symbol}): "
-                                  f"KES {price:.2f}")
-                            return data
-                        except (ValueError, IndexError):
-                            continue
-
-        print(f"  [NSE SCRAPE] {name} ({nse_symbol}): symbol not found")
-        return None
-
-    except requests.RequestException as e:
-        print(f"  [NSE SCRAPE ERROR] {name} ({nse_symbol}): {e}")
-        # Try cached data
-        if os.path.exists(cache_path):
-            with open(cache_path, 'r') as f:
-                data = json.load(f)
-            print(f"  [NSE CACHED] {name} ({nse_symbol}): "
-                  f"KES {data['price']:.2f} (from cache)")
-            return data
-        return None
-
-
 def scrape_nse_historical(nse_symbol, name, start_date='2020-01-01'):
     """Try to get historical NSE data from afx.kwayisi.org.
 
@@ -271,17 +205,10 @@ def scrape_nse_historical(nse_symbol, name, start_date='2020-01-01'):
         CACHE_DIR, f'nse_hist_{nse_symbol}.parquet'
     )
 
-    # Check cache first
-    if os.path.exists(cache_path):
-        try:
-            df = pd.read_parquet(cache_path)
-            cache_age = time.time() - os.path.getmtime(cache_path)
-            if cache_age < 86400:
-                print(f"  [NSE HIST CACHED] {name} ({nse_symbol}): "
-                      f"{len(df)} rows")
-                return df
-        except Exception:
-            pass
+    df = read_fresh_cache(cache_path)
+    if df is not None:
+        print(f"  [NSE HIST CACHED] {name} ({nse_symbol}): {len(df)} rows")
+        return df.loc[start_date:]
 
     # afx.kwayisi.org has per-stock historical pages
     url = f"https://afx.kwayisi.org/nse/{nse_symbol.lower()}/"
@@ -352,7 +279,7 @@ def scrape_nse_historical(nse_symbol, name, start_date='2020-01-01'):
                 df.to_parquet(cache_path)
                 print(f"  [NSE HIST] {name} ({nse_symbol}): "
                       f"{len(df)} rows scraped")
-                return df
+                return df.loc[start_date:]
 
         return None
 
@@ -370,15 +297,10 @@ def fetch_stooq_data(ticker, name, start_date='2020-01-01'):
     """
     cache_path = os.path.join(CACHE_DIR, f'stooq_{ticker.replace(".", "_")}.parquet')
 
-    if os.path.exists(cache_path):
-        try:
-            df = pd.read_parquet(cache_path)
-            cache_age = time.time() - os.path.getmtime(cache_path)
-            if cache_age < 86400:
-                print(f"  [STOOQ CACHED] {name} ({ticker}): {len(df)} rows")
-                return df
-        except Exception:
-            pass
+    df = read_fresh_cache(cache_path)
+    if df is not None:
+        print(f"  [STOOQ CACHED] {name} ({ticker}): {len(df)} rows")
+        return df
 
     start_fmt = start_date.replace('-', '')
     end_fmt = datetime.now().strftime('%Y%m%d')
@@ -423,14 +345,10 @@ def fetch_stooq_data(ticker, name, start_date='2020-01-01'):
 
 # ── Synthetic fallback ──────────────────────────────────────────────────────
 
-def generate_synthetic_data(name, info, start_date='2020-01-01', end_date=None):
+def generate_synthetic_data(name, info, start_date='2020-01-01', end_date=SYNTHETIC_END_DATE):
     """Generate synthetic OHLCV data as last resort fallback."""
-    np.random.seed(abs(hash(name)) % 2**31)
-
-    if end_date is None:
-        end_date = datetime.now()
-    else:
-        end_date = pd.to_datetime(end_date)
+    rng = np.random.default_rng(zlib.crc32(name.encode('utf-8')))
+    end_date = pd.to_datetime(end_date)
 
     start = pd.to_datetime(start_date)
     dates = pd.bdate_range(start=start, end=end_date)
@@ -444,7 +362,7 @@ def generate_synthetic_data(name, info, start_date='2020-01-01', end_date=None):
     daily_vol = volatility / np.sqrt(252)
     base_price = info['base_price']
 
-    returns = np.random.normal(0.0001, daily_vol, n_days)
+    returns = rng.normal(0.0001, daily_vol, n_days)
     price = base_price
     prices = []
     for r in returns:
@@ -455,12 +373,12 @@ def generate_synthetic_data(name, info, start_date='2020-01-01', end_date=None):
     close = prices
     open_p = np.concatenate([[close[0]], close[:-1]])
     high = np.maximum(open_p, close) * (
-        1 + np.random.uniform(0, daily_vol, n_days)
+        1 + rng.uniform(0, daily_vol, n_days)
     )
     low = np.minimum(open_p, close) * (
-        1 - np.random.uniform(0, daily_vol, n_days)
+        1 - rng.uniform(0, daily_vol, n_days)
     )
-    volume = np.random.randint(100000, 5000000, n_days)
+    volume = rng.integers(100000, 5000000, n_days)
 
     ticker_label = info.get('ticker_nse') or info.get('ticker_yf') or \
         f'SYNTHETIC_{name}'
@@ -471,7 +389,7 @@ def generate_synthetic_data(name, info, start_date='2020-01-01', end_date=None):
     }, index=dates)
     df.index.name = 'Date'
 
-    print(f"  [SYNTHETIC] {name} ({ticker_label}): "
+    print(f"  [SYNTHETIC DEMO] {name} ({ticker_label}): "
           f"{len(df)} rows, {sector} sector")
     return df
 
@@ -497,6 +415,7 @@ def fetch_worldbank_kenya_data():
                f"{indicator_code}?format=json&per_page=20&date=2015:2026")
         try:
             resp = requests.get(url, timeout=10)
+            resp.raise_for_status()
             data = resp.json()
             if len(data) > 1 and data[1]:
                 series = []
@@ -510,10 +429,11 @@ def fetch_worldbank_kenya_data():
                 print(f"  [WORLDBANK] {label}: {len(series)} data points")
             else:
                 print(f"  [WORLDBANK EMPTY] {label}: no data")
-        except Exception as e:
+        except (requests.RequestException, ValueError, KeyError) as e:
             print(f"  [WORLDBANK ERROR] {label}: {e}")
 
-    return results
+    failed = [label for label in indicators.values() if label not in results]
+    return results, failed
 
 
 # ── Main orchestrator ───────────────────────────────────────────────────────
@@ -524,29 +444,30 @@ def _is_usable(df):
 
 
 def fetch_entity_data(name, info, start_date='2020-01-01'):
-    """Fetch data for a single entity using the three-tier strategy.
+    """Fetch data for a single entity.
 
-    Order: yfinance -> NSE scraper -> Stooq -> synthetic fallback
+    Returns (frame, sparse_record). sparse_record is None when real data was found.
     """
-    df = None
+    sources = (
+        ('yfinance', info.get('ticker_yf'), fetch_yfinance_data),
+        ('afx_kwayisi_scrape', info.get('ticker_nse'), scrape_nse_historical),
+        ('stooq', info.get('ticker_stooq'), fetch_stooq_data),
+    )
+    tried = []
+    for source, ticker, fetch in sources:
+        if not ticker:
+            continue
+        df = fetch(ticker, name, start_date)
+        if _is_usable(df):
+            return df, None
+        tried.append({'source': source, 'rows': 0 if df is None else len(df)})
 
-    # Tier 1: yfinance (works for LSE .L tickers, may work for .NR)
-    if info.get('ticker_yf'):
-        df = fetch_yfinance_data(info['ticker_yf'], name, start_date)
-
-    # Tier 2: NSE scraper (for Kenyan stocks only)
-    if not _is_usable(df) and info.get('ticker_nse'):
-        df = scrape_nse_historical(info['ticker_nse'], name, start_date)
-
-    # Tier 3: Stooq CSV (for LSE and global tickers)
-    if not _is_usable(df) and info.get('ticker_stooq'):
-        df = fetch_stooq_data(info['ticker_stooq'], name, start_date)
-
-    # Fallback: Synthetic data
-    if not _is_usable(df):
-        df = generate_synthetic_data(name, info, start_date)
-
-    return df
+    record = {
+        'entity': name,
+        'reason': 'no source returned at least 20 rows',
+        'sources_tried': tried,
+    }
+    return generate_synthetic_data(name, info, start_date), record
 
 
 def main():
@@ -555,7 +476,7 @@ def main():
     print("Kenya Economic Knowledge Graph - Price Data Fetcher")
     print("=" * 60)
     print(f"Start time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Strategy: yfinance -> NSE scraper -> Stooq -> synthetic fallback")
+    print("Strategy: yfinance -> NSE scraper -> Stooq -> synthetic demonstration data")
 
     os.makedirs(CACHE_DIR, exist_ok=True)
 
@@ -565,33 +486,24 @@ def main():
 
     print("\n--- Fetching Price Data ---")
     for name, info in ALL_ENTITIES.items():
-        df = fetch_entity_data(name, info)
+        df, sparse_record = fetch_entity_data(name, info)
 
-        if df is not None and len(df) >= 20:
+        if sparse_record:
+            sparse_nodes.append(sparse_record)
+        if df is not None:
             all_data.append(df)
             src = df['data_source'].iloc[0]
             source_counts[src] = source_counts.get(src, 0) + 1
-        elif df is not None:
-            sparse_nodes.append({
-                'entity': name, 'rows': len(df),
-                'reason': 'too few observations (<20)',
-                'data_source': df['data_source'].iloc[0] if not df.empty
-                else 'none',
-            })
-        else:
-            sparse_nodes.append({
-                'entity': name, 'rows': 0,
-                'reason': 'all sources failed',
-                'data_source': 'none',
-            })
 
-    # Fetch World Bank macro data
     print("\n--- Fetching Kenya Macro Data (World Bank) ---")
-    macro_data = fetch_worldbank_kenya_data()
+    macro_data, failed_indicators = fetch_worldbank_kenya_data()
     macro_path = os.path.join(DATA_DIR, 'macro_data.json')
-    with open(macro_path, 'w', encoding='utf-8') as f:
-        json.dump(macro_data, f, indent=2)
-    print(f"Saved macro data to {macro_path}")
+    if failed_indicators:
+        print(f"ERROR: Keeping existing {macro_path}; failed indicators: {failed_indicators}")
+    else:
+        with open(macro_path, 'w', encoding='utf-8') as f:
+            json.dump(macro_data, f, indent=2)
+        print(f"Saved macro data to {macro_path}")
 
     # Combine and save price data
     if all_data:
@@ -624,9 +536,11 @@ def main():
     print(f"  Entities with data: {len(all_data)}")
     for src, cnt in sorted(source_counts.items()):
         print(f"  {src}: {cnt} entities")
-    print(f"  Sparse/excluded: {len(sparse_nodes)}")
+    print(f"  Without real data: {len(sparse_nodes)}")
     print(f"{'='*60}")
 
+    if failed_indicators:
+        sys.exit(1)
     return combined if all_data else None
 
 

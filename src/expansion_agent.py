@@ -71,33 +71,33 @@ ENTITY_KEYWORDS = {
 # Event type patterns
 EVENT_TYPE_PATTERNS = {
     'monetary_policy': [
-        r'interest rate', r'base.?rate', r'mpc', r'monetary policy',
-        r'cbk.?rate', r'lending rate', r'cut.?rate', r'hike.?rate',
-        r'rate.?cut', r'rate.?hike',
+        r'\binterest rates?\b', r'\bbase.?rates?\b', r'\bmpc\b', r'\bmonetary policy\b',
+        r'\bcbk.?rates?\b', r'\blending rates?\b', r'\bcuts?.?rates?\b', r'\bhikes?.?rates?\b',
+        r'\brate.?cuts?\b', r'\brate.?hikes?\b',
     ],
     'earnings': [
-        r'profit', r'revenue', r'earnings', r'financial results',
-        r'annual report', r'dividend', r'half.?year', r'quarterly',
+        r'\bprofit\w*', r'\brevenues?\b', r'\bearnings\b', r'\bfinancial results\b',
+        r'\bannual reports?\b', r'\bdividends?\b', r'\bhalf.?year\b', r'\bquarterly\b',
     ],
     'regulatory': [
-        r'regulat', r'fine', r'penalt', r'license', r'compliance',
-        r'new.?rules', r'legislation', r'policy.?change',
+        r'\bregulat\w*', r'\bfine[sd]?\b', r'\bpenalt\w*', r'\blicen[sc]\w*', r'\bcompliance\b',
+        r'\bnew.?rules\b', r'\blegislation\b', r'\bpolicy.?changes?\b',
     ],
     'market_event': [
-        r'ipo', r'listing', r'delist', r'merger', r'acquisition',
-        r'takeover', r'share.?buy', r'rights.?issue',
+        r'\bipos?\b', r'\blisting\b', r'\bdelist\w*', r'\bmergers?\b', r'\bacquisitions?\b',
+        r'\btakeovers?\b', r'\bshare.?buy\w*', r'\brights.?issues?\b',
     ],
     'crisis': [
-        r'crisis', r'scandal', r'fraud', r'default', r'bankrupt',
-        r'collapse', r'crash', r'pandemic', r'lockdown',
+        r'\bcrisis\b', r'\bscandals?\b', r'\bfraud\w*', r'\bdefault\w*', r'\bbankrupt\w*',
+        r'\bcollapse[sd]?\b', r'\bcrash\w*', r'\bpandemic\b', r'\blockdowns?\b',
     ],
     'expansion': [
-        r'expand', r'launch', r'new.?market', r'partner', r'invest',
-        r'growth', r'milestone', r'record', r'innovati',
+        r'\bexpan(?:d\w*|sion)\b', r'\blaunch\w*', r'\bnew.?markets?\b', r'\bpartner\w*', r'\binvest\w*',
+        r'\bgrowth\b', r'\bmilestones?\b', r'\brecords?\b', r'\binnovati\w*',
     ],
     'price_change': [
-        r'price.?increase', r'price.?hike', r'tariff', r'cost.?increase',
-        r'fuel.?price', r'electricity.?price',
+        r'\bprice.?increases?\b', r'\bprice.?hikes?\b', r'\btariffs?\b', r'\bcost.?increases?\b',
+        r'\bfuel.?prices?\b', r'\belectricity.?prices?\b',
     ],
 }
 
@@ -147,17 +147,21 @@ def extract_entities_from_text(text):
 
     Returns list of (entity_name, match_count) tuples.
     """
-    text_lower = text.lower()
-    matches = []
-
+    remaining = text.lower()
+    owners = {}
     for entity, keywords in ENTITY_KEYWORDS.items():
-        count = 0
         for kw in keywords:
-            if kw.lower() in text_lower:
-                count += 1
-        if count > 0:
-            matches.append((entity, count))
+            owners.setdefault(kw, []).append(entity)
 
+    counts = {}
+    # Longest first, consuming each match, so a subsidiary name does not also match its parent.
+    for kw in sorted(owners, key=len, reverse=True):
+        remaining, found = re.subn(r'\b' + re.escape(kw) + r'\b', ' | ', remaining)
+        if found:
+            for entity in owners[kw]:
+                counts[entity] = counts.get(entity, 0) + 1
+
+    matches = [(entity, counts[entity]) for entity in ENTITY_KEYWORDS if entity in counts]
     return sorted(matches, key=lambda x: x[1], reverse=True)
 
 
@@ -212,7 +216,7 @@ def compute_confidence(article, entities_found):
     return 0.20
 
 
-def process_articles_to_events(articles, G):
+def process_articles_to_events(articles):
     """Process RSS articles into structured events and candidate edges.
 
     Returns (events, candidate_edges) tuple.
@@ -446,6 +450,44 @@ def find_affected_entities(G, event):
     return affected
 
 
+def augment_graph(G, events):
+    """Add event edges alongside the curated ones, keyed by event_id.
+
+    Returns (augmented MultiDiGraph, all candidate propagation edges).
+    """
+    G_aug = nx.MultiDiGraph(G)
+    all_new_edges = []
+
+    for event in events:
+        affected = find_affected_entities(G, event)
+        print(f"\n  {event['event_id']}: {event['description'][:60]}...")
+
+        for a in affected:
+            if a['entity'] == event['entity']:
+                node = G_aug.nodes[a['entity']]
+                previous = node.get('direct_event_ids')
+                node['direct_event_ids'] = (
+                    f"{previous},{event['event_id']}" if previous else event['event_id'])
+                continue
+            edge = {
+                'source': event['entity'],
+                'target': a['entity'],
+                'event_id': event['event_id'],
+                'propagation_type': a['propagation_type'],
+                'confidence': a['confidence'],
+                'date': event.get('date', ''),
+                'relationship_type':
+                    f"event_propagation_{a['propagation_type']}",
+                'description': a['reason'],
+            }
+            all_new_edges.append(edge)
+            if edge['confidence'] >= 0.6:
+                attrs = {k: v for k, v in edge.items() if k not in ('source', 'target')}
+                G_aug.add_edge(edge['source'], edge['target'], key=event['event_id'], **attrs)
+
+    return G_aug, all_new_edges
+
+
 def main():
     """Main expansion agent routine."""
     print("=" * 60)
@@ -461,7 +503,7 @@ def main():
 
     if articles:
         print(f"\nTotal articles fetched: {len(articles)}")
-        events, candidate_edges = process_articles_to_events(articles, G)
+        events, candidate_edges = process_articles_to_events(articles)
         print(f"Events extracted: {len(events)}")
         print(f"Candidate edges: {len(candidate_edges)}")
         data_mode = "real_rss"
@@ -483,43 +525,16 @@ def main():
     print(f"Saved news events to {events_path}")
 
     # Save candidate edges
-    if candidate_edges:
-        edges_path = os.path.join(DATA_DIR, 'candidate_edges.json')
-        with open(edges_path, 'w', encoding='utf-8') as f:
-            json.dump(candidate_edges, f, indent=2, ensure_ascii=False)
-        print(f"Saved {len(candidate_edges)} candidate edges "
-              f"to {edges_path}")
+    edges_path = os.path.join(DATA_DIR, 'candidate_edges.json')
+    with open(edges_path, 'w', encoding='utf-8') as f:
+        json.dump({
+            'data_mode': data_mode,
+            'generated_at': datetime.now().isoformat(),
+            'candidate_edges': candidate_edges,
+        }, f, indent=2, ensure_ascii=False)
+    print(f"Saved {len(candidate_edges)} candidate edges to {edges_path}")
 
-    # Process events through the graph
-    all_new_edges = []
-    edge_counter = 0
-
-    for event in events:
-        affected = find_affected_entities(G, event)
-        print(f"\n  {event['event_id']}: {event['description'][:60]}...")
-
-        for a in affected:
-            edge_counter += 1
-            new_edge = {
-                'source': event['entity'],
-                'target': a['entity'],
-                'event_id': event['event_id'],
-                'propagation_type': a['propagation_type'],
-                'confidence': a['confidence'],
-                'date': event.get('date', ''),
-                'relationship_type':
-                    f"event_propagation_{a['propagation_type']}",
-                'description': a['reason'],
-            }
-            all_new_edges.append(new_edge)
-
-    # Build augmented graph
-    G_aug = G.copy()
-    for edge in all_new_edges:
-        if edge['confidence'] >= 0.6:  # only add high-confidence edges
-            attrs = {k: v for k, v in edge.items()
-                     if k not in ('source', 'target')}
-            G_aug.add_edge(edge['source'], edge['target'], **attrs)
+    G_aug, all_new_edges = augment_graph(G, events)
 
     print(f"\n{'='*60}")
     print(f"Augmentation Summary:")

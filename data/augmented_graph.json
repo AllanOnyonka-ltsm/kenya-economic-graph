@@ -1,14 +1,15 @@
 {
   "directed": true,
   "data_mode": "real_rss",
-  "generated_at": "2026-07-17T16:26:27.441267",
+  "generated_at": "2026-12-28T12:54:00.550146",
   "nodes": [
     {
       "id": "Safaricom",
       "type": "company",
       "sector": "telecom",
       "ticker": "SCOM.NR",
-      "description": "Largest telecom operator in Kenya, M-Pesa mobile money"
+      "description": "Largest telecom operator in Kenya, M-Pesa mobile money",
+      "direct_event_ids": "RSS-0001,RSS-0002"
     },
     {
       "id": "KCB",
@@ -141,7 +142,7 @@
       "type": "company",
       "sector": "banking",
       "ticker": "STAN.L",
-      "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy"
+      "description": "Standard Chartered plc (LSE), UK-listed banking group"
     },
     {
       "id": "Diageo_LSE",
@@ -162,48 +163,83 @@
     {
       "source": "Safaricom",
       "target": "Airtel_Kenya",
-      "relationship_type": "event_propagation_graph_competitor",
+      "relationship_type": "competitor",
       "source_ref": "Communications Authority of Kenya market share reports — telecom competition",
-      "date_confirmed": "2015-01-01",
+      "date_confirmed": "2015-01-01"
+    },
+    {
+      "source": "Safaricom",
+      "target": "Airtel_Kenya",
+      "event_id": "RSS-0001",
+      "propagation_type": "graph_competitor",
+      "confidence": 0.7,
+      "date": "Thu, 16 Jul 2026 00:00:00 +0300",
+      "relationship_type": "event_propagation_graph_competitor",
+      "description": "Connected to Safaricom via competitor"
+    },
+    {
+      "source": "Safaricom",
+      "target": "Airtel_Kenya",
       "event_id": "RSS-0002",
       "propagation_type": "graph_competitor",
       "confidence": 0.7,
       "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "relationship_type": "event_propagation_graph_competitor",
       "description": "Connected to Safaricom via competitor"
     },
     {
       "source": "Safaricom",
       "target": "Telkom_Kenya",
-      "relationship_type": "event_propagation_graph_competitor",
+      "relationship_type": "competitor",
       "source_ref": "Communications Authority of Kenya market share reports — telecom competition",
-      "date_confirmed": "2015-01-01",
+      "date_confirmed": "2015-01-01"
+    },
+    {
+      "source": "Safaricom",
+      "target": "Telkom_Kenya",
+      "event_id": "RSS-0001",
+      "propagation_type": "graph_competitor",
+      "confidence": 0.7,
+      "date": "Thu, 16 Jul 2026 00:00:00 +0300",
+      "relationship_type": "event_propagation_graph_competitor",
+      "description": "Connected to Safaricom via competitor"
+    },
+    {
+      "source": "Safaricom",
+      "target": "Telkom_Kenya",
       "event_id": "RSS-0002",
       "propagation_type": "graph_competitor",
       "confidence": 0.7,
       "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "relationship_type": "event_propagation_graph_competitor",
       "description": "Connected to Safaricom via competitor"
     },
     {
       "source": "Safaricom",
       "target": "M-Pesa",
-      "relationship_type": "event_propagation_graph_parent/subsidiary",
+      "relationship_type": "parent/subsidiary",
       "source_ref": "Safaricom corporate structure — M-Pesa is Safaricom's mobile money product",
-      "date_confirmed": "2007-03-01",
-      "event_id": "RSS-0002",
+      "date_confirmed": "2007-03-01"
+    },
+    {
+      "source": "Safaricom",
+      "target": "M-Pesa",
+      "event_id": "RSS-0001",
       "propagation_type": "graph_parent/subsidiary",
       "confidence": 0.85,
-      "date": "Fri, 17 Jul 2026 11:48:30 GMT",
+      "date": "Thu, 16 Jul 2026 00:00:00 +0300",
+      "relationship_type": "event_propagation_graph_parent/subsidiary",
       "description": "Connected to Safaricom via parent/subsidiary"
     },
     {
       "source": "Safaricom",
-      "target": "Safaricom",
+      "target": "M-Pesa",
       "event_id": "RSS-0002",
-      "propagation_type": "direct",
-      "confidence": 0.95,
+      "propagation_type": "graph_parent/subsidiary",
+      "confidence": 0.85,
       "date": "Fri, 17 Jul 2026 11:48:30 GMT",
-      "relationship_type": "event_propagation_direct",
-      "description": "Directly affected by general event"
+      "relationship_type": "event_propagation_graph_parent/subsidiary",
+      "description": "Connected to Safaricom via parent/subsidiary"
     },
     {
       "source": "KCB",
@@ -262,13 +298,6 @@
       "date_confirmed": "2022-06-01"
     },
     {
-      "source": "Kenya_Power",
-      "target": "Energy_Regulatory_Commission",
-      "relationship_type": "regulator/regulated",
-      "source_ref": "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
-      "date_confirmed": "2019-12-01"
-    },
-    {
       "source": "NCPB",
       "target": "Farmers",
       "relationship_type": "distributor",
@@ -325,11 +354,11 @@
       "date_confirmed": "1966-01-01"
     },
     {
-      "source": "Standard_Chartered_UK",
-      "target": "Absa_Kenya",
-      "relationship_type": "investor/investee",
-      "source_ref": "Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links.",
-      "date_confirmed": "2000-01-01"
+      "source": "Energy_Regulatory_Commission",
+      "target": "Kenya_Power",
+      "relationship_type": "regulator/regulated",
+      "source_ref": "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
+      "date_confirmed": "2019-12-01"
     },
     {
       "source": "Diageo_LSE",

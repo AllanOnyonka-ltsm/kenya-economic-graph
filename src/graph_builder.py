@@ -11,7 +11,6 @@ Outputs: data/seed_graph.json, data/seed_graph.gexf
 import os
 import json
 import networkx as nx
-from datetime import datetime
 
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -142,12 +141,11 @@ def build_seed_graph() -> nx.DiGraph:
             "ticker": None,
             "description": "Energy Regulatory Commission (EPRA) — regulates energy sector",
         },
-        # LSE bridge: major UK investor
         "Standard_Chartered_UK": {
             "type": "company",
             "sector": "banking",
             "ticker": "STAN.L",
-            "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy",
+            "description": "Standard Chartered plc (LSE), UK-listed banking group",
         },
         # Additional LSE bridge nodes
         "Diageo_LSE": {
@@ -176,8 +174,8 @@ def build_seed_graph() -> nx.DiGraph:
             "2024-06-30",
         ),
         (
-            "Kenya_Power",
             "Energy_Regulatory_Commission",
+            "Kenya_Power",
             "regulator/regulated",
             "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
             "2019-12-01",
@@ -299,14 +297,6 @@ def build_seed_graph() -> nx.DiGraph:
             "Yara East Africa corporate website — fertilizer supply to Kenyan farmers",
             "2015-01-01",
         ),
-        # LSE bridge: Standard Chartered and Absa legacy
-        (
-            "Standard_Chartered_UK",
-            "Absa_Kenya",
-            "investor/investee",
-            "Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links.",
-            "2000-01-01",
-        ),
         # Cross-sector connections
         (
             "KenGen",
@@ -358,17 +348,6 @@ def build_seed_graph() -> nx.DiGraph:
     return G
 
 
-def convert_dates_to_str(obj):
-    """Recursively convert date objects to strings for JSON serialization."""
-    if isinstance(obj, dict):
-        return {k: convert_dates_to_str(v) for k, v in obj.items()}
-    elif isinstance(obj, list):
-        return [convert_dates_to_str(v) for v in obj]
-    elif isinstance(obj, datetime):
-        return obj.strftime("%Y-%m-%d")
-    return obj
-
-
 def graph_to_serializable(G: nx.DiGraph) -> dict:
     """Convert a NetworkX DiGraph to a JSON-serializable dictionary.
 
@@ -407,7 +386,6 @@ def main():
     # Save as JSON (node-link format)
     json_path = os.path.join(data_dir, "seed_graph.json")
     serializable = graph_to_serializable(G)
-    serializable = convert_dates_to_str(serializable)
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(serializable, f, indent=2, ensure_ascii=False)
     print(f"\nSaved seed graph JSON to {json_path}")

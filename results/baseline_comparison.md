@@ -1,17 +1,22 @@
 # Kenya Economic Knowledge Graph — Baseline Comparison
 
-*Generated: 2026-07-17 16:27*
+*Generated: 2026-12-28 13:00*
 
 ## Summary
 
-Compares graph-propagation predictions against three baselines across 4 historical events.
+Compares graph-propagation predictions against baselines across 5 historical events.
+
+Entities with real price data: 4. Excluded synthetic-only entities: 18.
 
 | Approach | Precision | Recall | F1-Score | TP | FP | FN |
 |----------|-----------|--------|----------|----|----|----|
-| Graph Propagation | 60.0% | 28.6% | 38.7% | 12 | 8 | 30 |
-| Random Baseline | 35.0% | 16.7% | 22.6% | 7 | 13 | 35 |
-| Sector-Based | 51.0% | 61.9% | 55.9% | 26 | 25 | 16 |
-| Market-Cap Baseline | 50.0% | 23.8% | 32.3% | 10 | 10 | 32 |
+| Graph Propagation | n/a | 0.0% | n/a | 0 | 0 | 7 |
+| Sector-Based | 35.7% | 71.4% | 47.6% | 5 | 9 | 2 |
+| Random Baseline | 35.0% | 100.0% | 51.9% | 7 | 13 | 0 |
+
+Random baseline F1 standard deviation over 1000 draws: 0.0%.
+
+- Market-cap baseline not computed: no market cap value for Diageo_LSE, Vodafone_LSE.
 
 ## Per-Event Analysis
 
@@ -23,10 +28,9 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 6 | 3 | 3 | 7 | 10 |
-| Random | 6 | 2 | 4 | 8 | 10 |
-| Sector-Based | 6 | 3 | 3 | 7 | 10 |
-| Market-Cap | 6 | 2 | 4 | 8 | 10 |
+| Graph Propagation | 0 | 0 | 0 | 1 | 1 |
+| Random (mean) | 4 | 1.00 | 3.00 | 0.00 | 1 |
+| Sector-Based | 1 | 0 | 1 | 1 | 1 |
 
 ### EVT-HIST-002: Kenya 2022 General Election
 
@@ -36,10 +40,9 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 5 | 2 | 3 | 5 | 7 |
-| Random | 5 | 0 | 5 | 7 | 7 |
-| Sector-Based | 16 | 6 | 10 | 1 | 7 |
-| Market-Cap | 5 | 2 | 3 | 5 | 7 |
+| Graph Propagation | 0 | 0 | 0 | 1 | 1 |
+| Random (mean) | 4 | 1.00 | 3.00 | 0.00 | 1 |
+| Sector-Based | 4 | 1 | 3 | 0 | 1 |
 
 ### EVT-HIST-003: COVID-19 First Lockdown
 
@@ -49,10 +52,21 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 6 | 5 | 1 | 7 | 12 |
-| Random | 6 | 2 | 4 | 10 | 12 |
-| Sector-Based | 19 | 12 | 7 | 0 | 12 |
-| Market-Cap | 6 | 5 | 1 | 7 | 12 |
+| Graph Propagation | 0 | 0 | 0 | 3 | 3 |
+| Random (mean) | 4 | 3.00 | 1.00 | 0.00 | 3 |
+| Sector-Based | 4 | 3 | 1 | 0 | 3 |
+
+### EVT-HIST-004: Fuel Price Spike 2023
+
+- **Date**: 2023-09-14
+- **Source Entity**: Energy_Regulatory_Commission
+- **Expected Direction**: negative
+
+| Approach | Predicted | TP | FP | FN | Relevant |
+|----------|-----------|----|----|----|----------|
+| Graph Propagation | 0 | 0 | 0 | 1 | 1 |
+| Random (mean) | 4 | 1.00 | 3.00 | 0.00 | 1 |
+| Sector-Based | 3 | 1 | 2 | 0 | 1 |
 
 ### EVT-HIST-005: Safaricom M-Pesa Expansion 2024
 
@@ -62,43 +76,20 @@ Compares graph-propagation predictions against three baselines across 4 historic
 
 | Approach | Predicted | TP | FP | FN | Relevant |
 |----------|-----------|----|----|----|----------|
-| Graph Propagation | 3 | 2 | 1 | 11 | 13 |
-| Random | 3 | 2 | 1 | 11 | 13 |
-| Sector-Based | 10 | 5 | 5 | 8 | 13 |
-| Market-Cap | 3 | 1 | 2 | 12 | 13 |
+| Graph Propagation | 0 | 0 | 0 | 1 | 1 |
+| Random (mean) | 4 | 1.00 | 3.00 | 0.00 | 1 |
+| Sector-Based | 2 | 0 | 2 | 1 | 1 |
 
 ## Methodology
 
-### Graph Propagation
-- BFS traversal from the event's source entity through the seed knowledge graph
-- Configurable depth (1-2 hops)
-- Edge weights derived from relationship type multipliers
-
-### Random Baseline
-- Randomly selects the same number of entities as graph propagation
-- Seeded with 42 for reproducibility
-
-### Sector-Based Baseline
-- Selects all entities in the same sector(s) as the event
-- Uses the 'sector' attribute from the knowledge graph
-
-### Market-Cap Baseline
-- Selects the largest entities by approximate market capitalization
-- Same number of entities as graph propagation
-
-### Evaluation Metrics
-- **Precision**: TP / (TP + FP) - proportion of predicted entities that were actually affected
-- **Recall**: TP / (TP + FN) - proportion of actually affected entities that were predicted
-- **F1-Score**: Harmonic mean of precision and recall
-- An entity is 'actually affected' if its post-event return exceeds 0.5% (absolute) in the expected direction
+- Graph propagation uses the same function, depth and confidence threshold as the backtest.
+- Random baseline averages 1000 seeded draws of the same size as the graph prediction (5 when the graph predicts nothing).
+- Sector baseline selects all entities in the event's affected sectors.
+- An entity is affected if its post-event return exceeds 0.5% in the expected direction.
+- The event source, regulators, agencies, cooperatives and products are not scored.
 
 ## Limitations
 
-- **Synthetic price data**: Most NSE tickers are unavailable on Yahoo Finance post-2024, so synthetic data is used
-- **Small graph**: 20 nodes and 21 edges limit the propagation depth
-- **Simplified relationships**: Real economic relationships are more nuanced
-- **Market cap approximations**: Approximate values, not exact
-- **Random seed**: Single random baseline run may not be representative
-
----
-*Report generated by Kenya Economic Knowledge Graph Baseline Comparison*
+- Synthetic prices are excluded, so entities without real price history are not scored.
+- The graph has 22 nodes and 22 edges.
+- Market cap values are undated approximations.

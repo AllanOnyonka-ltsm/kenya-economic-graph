@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "entity": "Safaricom",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "KCB",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "Equity_Bank",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "Absa_Kenya",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "BAT_Kenya",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "EABL",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "KenGen",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "Kenya_Power",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "Cooperative_Bank",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "NCBA",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": [
+      {
+        "source": "yfinance",
+        "rows": 0
+      },
+      {
+        "source": "afx_kwayisi_scrape",
+        "rows": 0
+      }
+    ]
+  },
+  {
+    "entity": "NCPB",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "Yara_East_Africa",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "Farmers",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "Airtel_Kenya",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "Telkom_Kenya",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "M-Pesa",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "CBK",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  },
+  {
+    "entity": "Energy_Regulatory_Commission",
+    "reason": "no source returned at least 20 rows",
+    "sources_tried": []
+  }
+]

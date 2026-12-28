@@ -1,24 +1,26 @@
 <?xml version='1.0' encoding='utf-8'?>
 <gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
-  <meta lastmodifieddate="2026-07-17">
-    <creator>NetworkX 3.2.1</creator>
+  <meta lastmodifieddate="2026-12-28">
+    <creator>NetworkX 3.6.1</creator>
   </meta>
   <graph defaultedgetype="directed" mode="static" name="">
     <attributes mode="static" class="edge">
-      <attribute id="4" title="relationship_type" type="string" />
-      <attribute id="5" title="source_ref" type="string" />
-      <attribute id="6" title="date_confirmed" type="string" />
-      <attribute id="7" title="event_id" type="string" />
-      <attribute id="8" title="propagation_type" type="string" />
-      <attribute id="9" title="confidence" type="double" />
-      <attribute id="10" title="date" type="string" />
-      <attribute id="11" title="description" type="string" />
+      <attribute id="5" title="relationship_type" type="string" />
+      <attribute id="6" title="source_ref" type="string" />
+      <attribute id="7" title="date_confirmed" type="string" />
+      <attribute id="8" title="networkx_key" type="long" />
+      <attribute id="9" title="event_id" type="string" />
+      <attribute id="10" title="propagation_type" type="string" />
+      <attribute id="11" title="confidence" type="double" />
+      <attribute id="12" title="date" type="string" />
+      <attribute id="13" title="description" type="string" />
     </attributes>
     <attributes mode="static" class="node">
       <attribute id="0" title="type" type="string" />
       <attribute id="1" title="sector" type="string" />
       <attribute id="2" title="ticker" type="string" />
       <attribute id="3" title="description" type="string" />
+      <attribute id="4" title="direct_event_ids" type="string" />
     </attributes>
     <nodes>
       <node id="Safaricom" label="Safaricom">
@@ -27,6 +29,7 @@
           <attvalue for="1" value="telecom" />
           <attvalue for="2" value="SCOM.NR" />
           <attvalue for="3" value="Largest telecom operator in Kenya, M-Pesa mobile money" />
+          <attvalue for="4" value="RSS-0001,RSS-0002" />
         </attvalues>
       </node>
       <node id="KCB" label="KCB">
@@ -178,7 +181,7 @@
           <attvalue for="0" value="company" />
           <attvalue for="1" value="banking" />
           <attvalue for="2" value="STAN.L" />
-          <attvalue for="3" value="Standard Chartered plc (LSE), major investor in Absa Kenya legacy" />
+          <attvalue for="3" value="Standard Chartered plc (LSE), UK-listed banking group" />
         </attvalues>
       </node>
       <node id="Diageo_LSE" label="Diageo_LSE">
@@ -201,188 +204,244 @@
     <edges>
       <edge source="Safaricom" target="Airtel_Kenya" id="0">
         <attvalues>
-          <attvalue for="4" value="event_propagation_graph_competitor" />
-          <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
-          <attvalue for="6" value="2015-01-01" />
-          <attvalue for="7" value="RSS-0002" />
-          <attvalue for="8" value="graph_competitor" />
-          <attvalue for="9" value="0.7" />
-          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
-          <attvalue for="11" value="Connected to Safaricom via competitor" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="Communications Authority of Kenya market share reports — telecom competition" />
+          <attvalue for="7" value="2015-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Safaricom" target="Telkom_Kenya" id="1">
+      <edge source="Safaricom" target="Airtel_Kenya" id="1">
         <attvalues>
-          <attvalue for="4" value="event_propagation_graph_competitor" />
-          <attvalue for="5" value="Communications Authority of Kenya market share reports — telecom competition" />
-          <attvalue for="6" value="2015-01-01" />
-          <attvalue for="7" value="RSS-0002" />
-          <attvalue for="8" value="graph_competitor" />
-          <attvalue for="9" value="0.7" />
-          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
-          <attvalue for="11" value="Connected to Safaricom via competitor" />
+          <attvalue for="9" value="RSS-0001" />
+          <attvalue for="10" value="graph_competitor" />
+          <attvalue for="11" value="0.7" />
+          <attvalue for="12" value="Thu, 16 Jul 2026 00:00:00 +0300" />
+          <attvalue for="5" value="event_propagation_graph_competitor" />
+          <attvalue for="13" value="Connected to Safaricom via competitor" />
+          <attvalue for="8" value="RSS-0001" />
         </attvalues>
       </edge>
-      <edge source="Safaricom" target="M-Pesa" id="2">
+      <edge source="Safaricom" target="Airtel_Kenya" id="2">
         <attvalues>
-          <attvalue for="4" value="event_propagation_graph_parent/subsidiary" />
-          <attvalue for="5" value="Safaricom corporate structure — M-Pesa is Safaricom's mobile money product" />
-          <attvalue for="6" value="2007-03-01" />
-          <attvalue for="7" value="RSS-0002" />
-          <attvalue for="8" value="graph_parent/subsidiary" />
-          <attvalue for="9" value="0.85" />
-          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
-          <attvalue for="11" value="Connected to Safaricom via parent/subsidiary" />
+          <attvalue for="9" value="RSS-0002" />
+          <attvalue for="10" value="graph_competitor" />
+          <attvalue for="11" value="0.7" />
+          <attvalue for="12" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="5" value="event_propagation_graph_competitor" />
+          <attvalue for="13" value="Connected to Safaricom via competitor" />
+          <attvalue for="8" value="RSS-0002" />
         </attvalues>
       </edge>
-      <edge source="Safaricom" target="Safaricom" id="3">
+      <edge source="Safaricom" target="Telkom_Kenya" id="3">
         <attvalues>
-          <attvalue for="7" value="RSS-0002" />
-          <attvalue for="8" value="direct" />
-          <attvalue for="9" value="0.95" />
-          <attvalue for="10" value="Fri, 17 Jul 2026 11:48:30 GMT" />
-          <attvalue for="4" value="event_propagation_direct" />
-          <attvalue for="11" value="Directly affected by general event" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="Communications Authority of Kenya market share reports — telecom competition" />
+          <attvalue for="7" value="2015-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="KCB" target="Safaricom" id="4">
+      <edge source="Safaricom" target="Telkom_Kenya" id="4">
         <attvalues>
-          <attvalue for="4" value="partner" />
-          <attvalue for="5" value="KCB-M-Pesa strategic partnership press release, safaricom.co.ke (2014)" />
-          <attvalue for="6" value="2014-03-01" />
+          <attvalue for="9" value="RSS-0001" />
+          <attvalue for="10" value="graph_competitor" />
+          <attvalue for="11" value="0.7" />
+          <attvalue for="12" value="Thu, 16 Jul 2026 00:00:00 +0300" />
+          <attvalue for="5" value="event_propagation_graph_competitor" />
+          <attvalue for="13" value="Connected to Safaricom via competitor" />
+          <attvalue for="8" value="RSS-0001" />
         </attvalues>
       </edge>
-      <edge source="KCB" target="NCBA" id="5">
+      <edge source="Safaricom" target="Telkom_Kenya" id="5">
         <attvalues>
-          <attvalue for="4" value="competitor" />
-          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
-          <attvalue for="6" value="2019-01-01" />
+          <attvalue for="9" value="RSS-0002" />
+          <attvalue for="10" value="graph_competitor" />
+          <attvalue for="11" value="0.7" />
+          <attvalue for="12" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="5" value="event_propagation_graph_competitor" />
+          <attvalue for="13" value="Connected to Safaricom via competitor" />
+          <attvalue for="8" value="RSS-0002" />
         </attvalues>
       </edge>
-      <edge source="Equity_Bank" target="Cooperative_Bank" id="6">
+      <edge source="Safaricom" target="M-Pesa" id="6">
         <attvalues>
-          <attvalue for="4" value="competitor" />
-          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
-          <attvalue for="6" value="2010-01-01" />
+          <attvalue for="5" value="parent/subsidiary" />
+          <attvalue for="6" value="Safaricom corporate structure — M-Pesa is Safaricom's mobile money product" />
+          <attvalue for="7" value="2007-03-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Absa_Kenya" target="KCB" id="7">
+      <edge source="Safaricom" target="M-Pesa" id="7">
         <attvalues>
-          <attvalue for="4" value="competitor" />
-          <attvalue for="5" value="NSE banking sector reports — commercial banking competition" />
-          <attvalue for="6" value="2010-01-01" />
+          <attvalue for="9" value="RSS-0001" />
+          <attvalue for="10" value="graph_parent/subsidiary" />
+          <attvalue for="11" value="0.85" />
+          <attvalue for="12" value="Thu, 16 Jul 2026 00:00:00 +0300" />
+          <attvalue for="5" value="event_propagation_graph_parent/subsidiary" />
+          <attvalue for="13" value="Connected to Safaricom via parent/subsidiary" />
+          <attvalue for="8" value="RSS-0001" />
         </attvalues>
       </edge>
-      <edge source="BAT_Kenya" target="EABL" id="8">
+      <edge source="Safaricom" target="M-Pesa" id="8">
         <attvalues>
-          <attvalue for="4" value="competitor" />
-          <attvalue for="5" value="Consumer spending competition — both compete for discretionary consumer spend in Kenya" />
-          <attvalue for="6" value="2015-01-01" />
+          <attvalue for="9" value="RSS-0002" />
+          <attvalue for="10" value="graph_parent/subsidiary" />
+          <attvalue for="11" value="0.85" />
+          <attvalue for="12" value="Fri, 17 Jul 2026 11:48:30 GMT" />
+          <attvalue for="5" value="event_propagation_graph_parent/subsidiary" />
+          <attvalue for="13" value="Connected to Safaricom via parent/subsidiary" />
+          <attvalue for="8" value="RSS-0002" />
         </attvalues>
       </edge>
-      <edge source="EABL" target="Farmers" id="9">
+      <edge source="KCB" target="Safaricom" id="9">
         <attvalues>
-          <attvalue for="4" value="supplier/customer" />
-          <attvalue for="5" value="EABL sustainability report — sources barley from Kenyan farmers via KBL/EAML" />
-          <attvalue for="6" value="2020-01-01" />
+          <attvalue for="5" value="partner" />
+          <attvalue for="6" value="KCB-M-Pesa strategic partnership press release, safaricom.co.ke (2014)" />
+          <attvalue for="7" value="2014-03-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="KenGen" target="Kenya_Power" id="10">
+      <edge source="KCB" target="NCBA" id="10">
         <attvalues>
-          <attvalue for="4" value="supplier/customer" />
-          <attvalue for="5" value="KenGen annual report FY2024 — KenGen supplies ~60% of Kenya's electricity to KPLC" />
-          <attvalue for="6" value="2024-06-30" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="7" value="2019-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="KenGen" target="KCB" id="11">
+      <edge source="Equity_Bank" target="Cooperative_Bank" id="11">
         <attvalues>
-          <attvalue for="4" value="partner" />
-          <attvalue for="5" value="KCB-KenGen financing agreement — KCB leads syndicated loans for KenGen projects" />
-          <attvalue for="6" value="2022-06-01" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="7" value="2010-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Kenya_Power" target="Energy_Regulatory_Commission" id="12">
+      <edge source="Absa_Kenya" target="KCB" id="12">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
-          <attvalue for="6" value="2019-12-01" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="NSE banking sector reports — commercial banking competition" />
+          <attvalue for="7" value="2010-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="NCPB" target="Farmers" id="13">
+      <edge source="BAT_Kenya" target="EABL" id="13">
         <attvalues>
-          <attvalue for="4" value="distributor" />
-          <attvalue for="5" value="NCPB mandate — strategic grain reserve and fertilizer subsidy distribution" />
-          <attvalue for="6" value="1985-01-01" />
+          <attvalue for="5" value="competitor" />
+          <attvalue for="6" value="Consumer spending competition — both compete for discretionary consumer spend in Kenya" />
+          <attvalue for="7" value="2015-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Yara_East_Africa" target="Farmers" id="14">
+      <edge source="EABL" target="Farmers" id="14">
         <attvalues>
-          <attvalue for="4" value="supplier/customer" />
-          <attvalue for="5" value="Yara East Africa corporate website — fertilizer supply to Kenyan farmers" />
-          <attvalue for="6" value="2015-01-01" />
+          <attvalue for="5" value="supplier/customer" />
+          <attvalue for="6" value="EABL sustainability report — sources barley from Kenyan farmers via KBL/EAML" />
+          <attvalue for="7" value="2020-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="15">
+      <edge source="KenGen" target="Kenya_Power" id="15">
         <attvalues>
-          <attvalue for="4" value="parent/subsidiary" />
-          <attvalue for="5" value="BAT plc annual report — BAT Kenya is a subsidiary of British American Tobacco plc" />
-          <attvalue for="6" value="2000-01-01" />
+          <attvalue for="5" value="supplier/customer" />
+          <attvalue for="6" value="KenGen annual report FY2024 — KenGen supplies ~60% of Kenya's electricity to KPLC" />
+          <attvalue for="7" value="2024-06-30" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="KCB" id="16">
+      <edge source="KenGen" target="KCB" id="16">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
-          <attvalue for="6" value="1966-01-01" />
+          <attvalue for="5" value="partner" />
+          <attvalue for="6" value="KCB-KenGen financing agreement — KCB leads syndicated loans for KenGen projects" />
+          <attvalue for="7" value="2022-06-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Equity_Bank" id="17">
+      <edge source="NCPB" target="Farmers" id="17">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
-          <attvalue for="6" value="1966-01-01" />
+          <attvalue for="5" value="distributor" />
+          <attvalue for="6" value="NCPB mandate — strategic grain reserve and fertilizer subsidy distribution" />
+          <attvalue for="7" value="1985-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Absa_Kenya" id="18">
+      <edge source="Yara_East_Africa" target="Farmers" id="18">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
-          <attvalue for="6" value="1966-01-01" />
+          <attvalue for="5" value="supplier/customer" />
+          <attvalue for="6" value="Yara East Africa corporate website — fertilizer supply to Kenyan farmers" />
+          <attvalue for="7" value="2015-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="Cooperative_Bank" id="19">
+      <edge source="British_American_Tobacco_LSE" target="BAT_Kenya" id="19">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
-          <attvalue for="6" value="1966-01-01" />
+          <attvalue for="5" value="parent/subsidiary" />
+          <attvalue for="6" value="BAT plc annual report — BAT Kenya is a subsidiary of British American Tobacco plc" />
+          <attvalue for="7" value="2000-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="CBK" target="NCBA" id="20">
+      <edge source="CBK" target="KCB" id="20">
         <attvalues>
-          <attvalue for="4" value="regulator/regulated" />
-          <attvalue for="5" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
-          <attvalue for="6" value="1966-01-01" />
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="7" value="1966-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Standard_Chartered_UK" target="Absa_Kenya" id="21">
+      <edge source="CBK" target="Equity_Bank" id="21">
         <attvalues>
-          <attvalue for="4" value="investor/investee" />
-          <attvalue for="5" value="Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links." />
-          <attvalue for="6" value="2000-01-01" />
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="7" value="1966-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Diageo_LSE" target="EABL" id="22">
+      <edge source="CBK" target="Absa_Kenya" id="22">
         <attvalues>
-          <attvalue for="4" value="parent/subsidiary" />
-          <attvalue for="5" value="Diageo plc annual report — Diageo holds 50.03% stake in EABL" />
-          <attvalue for="6" value="2000-01-01" />
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="7" value="1966-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
-      <edge source="Vodafone_LSE" target="Safaricom" id="23">
+      <edge source="CBK" target="Cooperative_Bank" id="23">
         <attvalues>
-          <attvalue for="4" value="investor/investee" />
-          <attvalue for="5" value="Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017" />
-          <attvalue for="6" value="2000-01-01" />
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="7" value="1966-01-01" />
+          <attvalue for="8" value="0" />
+        </attvalues>
+      </edge>
+      <edge source="CBK" target="NCBA" id="24">
+        <attvalues>
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Central Bank of Kenya Act — CBK regulates all commercial banks" />
+          <attvalue for="7" value="1966-01-01" />
+          <attvalue for="8" value="0" />
+        </attvalues>
+      </edge>
+      <edge source="Energy_Regulatory_Commission" target="Kenya_Power" id="25">
+        <attvalues>
+          <attvalue for="5" value="regulator/regulated" />
+          <attvalue for="6" value="Energy Act 2019 — EPRA regulates electricity tariffs and licensing" />
+          <attvalue for="7" value="2019-12-01" />
+          <attvalue for="8" value="0" />
+        </attvalues>
+      </edge>
+      <edge source="Diageo_LSE" target="EABL" id="26">
+        <attvalues>
+          <attvalue for="5" value="parent/subsidiary" />
+          <attvalue for="6" value="Diageo plc annual report — Diageo holds 50.03% stake in EABL" />
+          <attvalue for="7" value="2000-01-01" />
+          <attvalue for="8" value="0" />
+        </attvalues>
+      </edge>
+      <edge source="Vodafone_LSE" target="Safaricom" id="27">
+        <attvalues>
+          <attvalue for="5" value="investor/investee" />
+          <attvalue for="6" value="Vodafone founding partner of Safaricom and M-Pesa technology — sold 35% stake to SA's Vodacom in 2017" />
+          <attvalue for="7" value="2000-01-01" />
+          <attvalue for="8" value="0" />
         </attvalues>
       </edge>
     </edges>

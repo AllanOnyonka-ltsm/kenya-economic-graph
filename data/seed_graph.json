@@ -139,7 +139,7 @@
       "type": "company",
       "sector": "banking",
       "ticker": "STAN.L",
-      "description": "Standard Chartered plc (LSE), major investor in Absa Kenya legacy"
+      "description": "Standard Chartered plc (LSE), UK-listed banking group"
     },
     {
       "id": "Diageo_LSE",
@@ -235,13 +235,6 @@
       "date_confirmed": "2022-06-01"
     },
     {
-      "source": "Kenya_Power",
-      "target": "Energy_Regulatory_Commission",
-      "relationship_type": "regulator/regulated",
-      "source_ref": "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
-      "date_confirmed": "2019-12-01"
-    },
-    {
       "source": "NCPB",
       "target": "Farmers",
       "relationship_type": "distributor",
@@ -298,11 +291,11 @@
       "date_confirmed": "1966-01-01"
     },
     {
-      "source": "Standard_Chartered_UK",
-      "target": "Absa_Kenya",
-      "relationship_type": "investor/investee",
-      "source_ref": "Standard Chartered legacy — Standard Chartered was a historical investor in Kenya's banking sector. Absa Kenya (formerly Barclays) has UK parent links.",
-      "date_confirmed": "2000-01-01"
+      "source": "Energy_Regulatory_Commission",
+      "target": "Kenya_Power",
+      "relationship_type": "regulator/regulated",
+      "source_ref": "Energy Act 2019 — EPRA regulates electricity tariffs and licensing",
+      "date_confirmed": "2019-12-01"
     },
     {
       "source": "Diageo_LSE",
