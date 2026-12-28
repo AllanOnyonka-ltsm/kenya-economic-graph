@@ -26,6 +26,7 @@
     "Yara_East_Africa"
   ],
   "notes": [
+    "Random baseline selects every candidate, so it is not random, for: EVT-HIST-001, EVT-HIST-002, EVT-HIST-003, EVT-HIST-004, EVT-HIST-005.",
     "Market-cap baseline not computed: no market cap value for Diageo_LSE, Vodafone_LSE."
   ],
   "approaches": {

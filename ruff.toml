@@ -1,2 +1,2 @@
 [lint]
-extend-select = ["F401", "ARG001"]
+select = ["E4", "E7", "E9", "F401", "F821", "F841", "ARG001"]

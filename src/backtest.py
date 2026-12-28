@@ -119,7 +119,7 @@ def main():
 
     all_results = []
     excluded_pairs = 0
-    unpredicted_events = []
+    unscored_events = []
 
     for event in HISTORICAL_EVENTS:
         print(f"\n--- {event['event_id']}: {event['name']} ---")
@@ -137,7 +137,7 @@ def main():
         propagated = [p for p in propagated if is_priceable(G, p['entity'])]
         if not propagated:
             print("  No priceable entities reached")
-            unpredicted_events.append(f"{event['event_id']}: {event['name']}")
+            unscored_events.append(f"{event['event_id']}: {event['name']} (no predictions)")
             continue
 
         excluded = sum(p['entity'] in synthetic_only for p in propagated)
@@ -186,19 +186,22 @@ def main():
 
             all_results.extend(event_results)
         else:
-            print(f"  No price data available for propagated entities")
+            print("  No price data available for propagated entities")
+            unscored_events.append(
+                f"{event['event_id']}: {event['name']} "
+                f"({len(propagated)} predictions, none with real prices)")
 
     results_df = pd.DataFrame(all_results, columns=CSV_COLUMNS)
     csv_path = os.path.join(RESULTS_DIR, 'backtest_results.csv')
     results_df.to_csv(csv_path, index=False)
     print(f"\nSaved backtest results CSV to {csv_path}")
 
-    report_path = generate_report(results_df, G, excluded_pairs, unpredicted_events)
+    report_path = generate_report(results_df, G, excluded_pairs, unscored_events)
     print(f"Saved backtest report to {report_path}")
     print(f"\n{'='*60}")
 
 
-def generate_report(results_df, G, excluded_pairs, unpredicted_events):
+def generate_report(results_df, G, excluded_pairs, unscored_events):
     """Generate a comprehensive markdown backtest report."""
     report_path = os.path.join(RESULTS_DIR, 'backtest_report.md')
 
@@ -227,10 +230,10 @@ def generate_report(results_df, G, excluded_pairs, unpredicted_events):
     lines.append(f"| Graph edges | {G.number_of_edges()} |")
     lines.append(f"")
 
-    if unpredicted_events:
-        lines.append("## Events With No Predictions")
+    if unscored_events:
+        lines.append("## Events Not Scored")
         lines.append("")
-        lines.extend(f"- {name}" for name in unpredicted_events)
+        lines.extend(f"- {name}" for name in unscored_events)
         lines.append("")
 
     lines.append(f"## Per-Event Breakdown")

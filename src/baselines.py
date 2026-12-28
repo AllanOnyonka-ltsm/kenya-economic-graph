@@ -193,6 +193,7 @@ def main():
     rngs = [random.Random(seed) for seed in range(RANDOM_DRAWS)]
     random_totals = [{'tp': 0, 'fp': 0, 'fn': 0} for _ in rngs]
     market_cap_missing = set()
+    exhaustive_events = []
     per_event = []
 
     for event in HISTORICAL_EVENTS:
@@ -200,6 +201,8 @@ def main():
         graph_preds = get_graph_predictions(G, event, all_entities)
         size = len(graph_preds) or 5
         rows = []
+        if size >= len(all_entities - {event['source_entity']}):
+            exhaustive_events.append(event['event_id'])
 
         def record(key, label, predictions):
             tp, fp, fn, relevant = evaluate_predictions(predictions, price_df, event, all_entities)
@@ -249,6 +252,9 @@ def main():
     notes = []
     if not all_entities:
         notes.append("No entity has real price data, so nothing was evaluated.")
+    if all_entities and exhaustive_events:
+        notes.append("Random baseline selects every candidate, so it is not random, for: "
+                     f"{', '.join(exhaustive_events)}.")
     if market_cap_missing:
         notes.append("Market-cap baseline not computed: no market cap value for "
                      f"{', '.join(sorted(market_cap_missing))}.")

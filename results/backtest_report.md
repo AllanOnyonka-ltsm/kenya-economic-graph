@@ -1,6 +1,6 @@
 # Kenya Economic Knowledge Graph — Backtest Report
 
-*Generated: 2026-12-28 12:58*
+*Generated: 2026-12-28 13:01*
 
 ## Summary
 
@@ -13,6 +13,14 @@
 | Pairs excluded (synthetic prices only) | 19 |
 | Graph nodes | 22 |
 | Graph edges | 22 |
+
+## Events Not Scored
+
+- EVT-HIST-001: CBK Rate Hike 2023 (5 predictions, none with real prices)
+- EVT-HIST-002: Kenya 2022 General Election (5 predictions, none with real prices)
+- EVT-HIST-003: COVID-19 First Lockdown (6 predictions, none with real prices)
+- EVT-HIST-004: Fuel Price Spike 2023 (1 predictions, none with real prices)
+- EVT-HIST-005: Safaricom M-Pesa Expansion 2024 (2 predictions, none with real prices)
 
 ## Per-Event Breakdown
 

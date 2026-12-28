@@ -1,6 +1,6 @@
 # Kenya Economic Knowledge Graph — Baseline Comparison
 
-*Generated: 2026-12-28 13:00*
+*Generated: 2026-12-28 13:03*
 
 ## Summary
 
@@ -16,6 +16,7 @@ Entities with real price data: 4. Excluded synthetic-only entities: 18.
 
 Random baseline F1 standard deviation over 1000 draws: 0.0%.
 
+- Random baseline selects every candidate, so it is not random, for: EVT-HIST-001, EVT-HIST-002, EVT-HIST-003, EVT-HIST-004, EVT-HIST-005.
 - Market-cap baseline not computed: no market cap value for Diageo_LSE, Vodafone_LSE.
 
 ## Per-Event Analysis
