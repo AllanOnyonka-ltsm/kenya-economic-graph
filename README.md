@@ -201,7 +201,7 @@ No accuracy figures are published. Earlier tables were scored against randomly g
 
 ## License
 
-MIT
+Apache-2.0 (see [LICENSE](LICENSE)).
 
 ## Acknowledgements
 
